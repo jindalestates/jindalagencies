@@ -44,7 +44,7 @@ $c = jindal_contact();
 					<li><a href="tel:<?php echo esc_attr( $c['phone_raw'] ); ?>">24/7 helpline</a></li>
 					<li><a href="https://wa.me/<?php echo esc_attr( $c['whatsapp'] ); ?>" target="_blank" rel="noopener">WhatsApp <?php echo jindal_icon( 'external' ); ?></a></li>
 					<li><a href="mailto:<?php echo esc_attr( $c['email'] ); ?>">Email support</a></li><li><a href="https://www.instagram.com/jindalagencies.co.in/" target="_blank" rel="noopener">Instagram <?php echo jindal_icon( 'external' ); ?></a></li>
-					<li><a href="<?php echo esc_url( jindal_url( 'contact' ) ); ?>#enquiry">Request a quote</a></li>
+					<li><a href="<?php echo esc_url( 'mailto:' . jindal_contact()['email'] . '?subject=Quote%20request' ); ?>">Request a quote</a></li>
 				</ul>
 			</div>
 			<div>

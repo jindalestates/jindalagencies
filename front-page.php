@@ -19,7 +19,7 @@ $sectors = jindal_sectors();
 		<div class="hero__copy">
 			<h1 class="hero__title">Your IT partner for supply, installation and AMC.</h1>
 			<p class="hero__lead">Computers, CCTV, interactive displays, networking and power equipment — supplied and supported across India.</p>
-			<a class="link-arrow" href="<?php echo esc_url( jindal_url( 'contact' ) ); ?>#enquiry">Get a quote <?php echo jindal_icon( 'external' ); ?></a>
+			<a class="link-arrow" href="<?php echo esc_url( 'mailto:' . jindal_contact()['email'] . '?subject=Quote%20request' ); ?>">Get a quote <?php echo jindal_icon( 'external' ); ?></a>
 		</div>
 		<p class="hero__wordmark" aria-hidden="true">Jindal Agencies</p>
 	</div>

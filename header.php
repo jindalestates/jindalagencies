@@ -75,13 +75,13 @@ $c = jindal_contact();
 			</ul>
 			<div class="site-nav__cta">
 				<a class="btn btn--secondary" href="tel:<?php echo esc_attr( $c['phone_raw'] ); ?>"><?php echo jindal_icon( 'phone' ); ?> <?php echo esc_html( $c['phone'] ); ?></a>
-				<a class="btn btn--primary" href="<?php echo esc_url( jindal_url( 'contact' ) ); ?>#enquiry">Get a quote</a>
+				<a class="btn btn--primary" href="<?php echo esc_url( 'mailto:' . jindal_contact()['email'] . '?subject=Quote%20request' ); ?>">Get a quote</a>
 			</div>
 		</nav>
 
 		<div class="header-actions">
 			<a class="btn btn--ghost" href="tel:<?php echo esc_attr( $c['phone_raw'] ); ?>"><?php echo esc_html( $c['phone'] ); ?></a>
-			<a class="btn btn--primary" href="<?php echo esc_url( jindal_url( 'contact' ) ); ?>#enquiry">Get a quote</a>
+			<a class="btn btn--primary" href="<?php echo esc_url( 'mailto:' . jindal_contact()['email'] . '?subject=Quote%20request' ); ?>">Get a quote</a>
 			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
 				<span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span><span class="nav-toggle__open" hidden>
 				</span><span class="nav-toggle__close" hidden></span>

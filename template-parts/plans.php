@@ -5,7 +5,7 @@
  * @package jindal
  */
 
-$quote = jindal_url( 'contact' ) . '#enquiry';
+$quote = 'mailto:' . jindal_contact()['email'] . '?subject=Quote%20request';
 ?>
 <div class="plans">
 	<div class="plan reveal">
