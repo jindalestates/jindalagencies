@@ -59,7 +59,7 @@
 		each( '.hero__wordmark', function ( el ) { splitChars( el ); el.classList.add( 'ts--ready' ); } );
 		each( '.site-footer__wordmark', splitChars );
 		each( '.page-hero__title', function ( el ) { splitWords( el ); el.classList.add( 'ts--ready' ); } );
-		each( '.section-title, .cta__title, .faq__title, .story__top p, .values__head p, .pledge blockquote, .slide blockquote', splitWords );
+		each( '.section-title, .cta__title, .faq__title, .story__top p, .values__head p, .pledge blockquote, .slide blockquote', function ( el ) { el.classList.add( 'quote-fade' ); } );
 	}
 
 	/* ==========================================================
@@ -373,7 +373,7 @@
 			el.classList.add( 'img-reveal' );
 		} );
 	}
-	var revealables = document.querySelectorAll( '.reveal, .ts:not(.ts--ready), .img-reveal, .stats-band' );
+	var revealables = document.querySelectorAll( '.reveal, .ts:not(.ts--ready), .img-reveal, .stats-band, .quote-fade' );
 	var observeReveals = function () {};
 	if ( 'IntersectionObserver' in window && motion ) {
 		var io = new IntersectionObserver( function ( entries ) {
