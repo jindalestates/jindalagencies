@@ -767,17 +767,3 @@ html.has-smooth { scroll-behavior: auto; }
 .service-row__tag { display: flex; gap: 1rem; margin: 0 0 1.25rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); color: var(--fg-3); font-size: .9rem; }
 .service-row__tag span { color: var(--brand); font-variant-numeric: tabular-nums; }
 
-/* ---------- Responsiveness: native cursor stays, only the "View" bubble follows ---------- */
-.has-cursor, .has-cursor * { cursor: revert; }
-.cursor { mix-blend-mode: normal; }
-.cursor:not(.is-view)::before { transform: scale(0); }
-.cursor::before { transition: transform .25s var(--ease); }
-
-/* ---------- Large quotes: fade and lift as a whole so every letter stays readable ---------- */
-.quote-fade { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--ease), transform 1.1s var(--ease); }
-.quote-fade.is-in { opacity: 1; transform: none; }
-.quote-slider .slide.is-active blockquote.quote-fade { opacity: 1; transform: none; }
-.quote-slider .slide:not(.is-active) blockquote.quote-fade { opacity: 0; transform: translateY(16px); transition-duration: .4s; }
-
-/* Phones: lift the hero copy clear of the large wordmark */
-@media (max-width: 760px) { .hero__copy { margin-bottom: 4.75rem; } }
