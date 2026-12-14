@@ -210,7 +210,7 @@ export function Cursor() {
 		<div ref={ ref } className="cursor" aria-hidden="true">
 			<div className="cursor__glass">
 				{ /* Only Chromium can bend light here; elsewhere the component's frosted look is far cheaper than its page copy. */ }
-				<GlassSurface width={ 92 } height={ 92 } borderRadius={ 46 } distortionScale={ 0 } displace={ 0.5 } backgroundOpacity={ 0.12 } refraction={ false } />
+				<GlassSurface width={ 96 } height={ 96 } borderRadius={ 48 } distortionScale={ 0 } displace={ 0.5 } backgroundOpacity={ 0.1 } refraction={ !! window.chrome } />
 			</div>
 			<span ref={ label } className="cursor__label" />
 		</div>

@@ -777,7 +777,7 @@ html.has-smooth { scroll-behavior: auto; }
 
 /* "View" cursor: a clear glass lens (GlassSurface), no fill behind it */
 .cursor.is-view::before { transform: scale(0); transition: none; }
-.cursor__glass { position: absolute; left: -46px; top: -46px; width: 92px; height: 92px; visibility: hidden; }
+.cursor__glass { position: absolute; left: -48px; top: -48px; width: 96px; height: 96px; visibility: hidden; }
 .cursor.is-view .cursor__glass { visibility: visible; animation: cursor-glass .45s var(--ease); }
 .cursor.is-hidden .cursor__glass { visibility: hidden; }
 .cursor.is-view .cursor__label { color: var(--fg); text-shadow: 0 0 6px rgba(255, 255, 255, .9), 0 0 2px #fff; }
