@@ -1,0 +1,11 @@
+{
+  "name": "jindal-theme",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/index.jsx --bundle --minify --format=iife --jsx-factory=h --jsx-fragment=Fragment --inject:src/wp.js --outfile=assets/build/app.js",
+    "watch": "npm run build -- --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

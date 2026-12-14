@@ -1,0 +1,42 @@
+import { data, contact, services } from './data';
+import { Icon, Arrow, Roll } from './ui';
+
+const messages = {
+	sent: [ 'notice--ok', 'status', 'Thank you — we’ve received your enquiry and will call you back shortly.' ],
+	invalid: [ 'notice--err', 'alert', 'Please add your name and a phone number or email so we can reach you.' ],
+	error: [ 'notice--err', 'alert', 'Something went wrong. Please try again, or call us on ' + contact.phone + '.' ],
+};
+
+/* Posts to admin-post.php; inc/enquiry.php saves and emails the enquiry. */
+export function EnquiryForm( { selected = '', compact = false } ) {
+	const notice = messages[ data.form.status ];
+	const options = [ ...services.map( ( s ) => s.title ), 'AMC & Support', 'Something else' ];
+	return (
+		<form className={ compact ? 'form form--compact' : 'form' } id="enquiry" method="post" action={ data.form.action }>
+			{ notice && (
+				<div className={ 'notice ' + notice[ 0 ] } role={ notice[ 1 ] }>{ 'sent' === data.form.status && <Icon name="check" /> } { notice[ 2 ] }</div>
+			) }
+			<input type="hidden" name="action" value="jindal_enquiry" />
+			<input type="hidden" name="jindal_nonce" value={ data.form.nonce } />
+			<input type="hidden" name="_wp_http_referer" value={ window.location.pathname + window.location.search } />
+			<div className="hp" aria-hidden="true"><label>Website <input type="text" name="company_website" tabIndex="-1" autoComplete="off" /></label></div>
+			<div className="form__grid">
+				<label className="field"><span>Name <em>*</em></span><input type="text" name="name" required autoComplete="name" /></label>
+				<label className="field"><span>Phone <em>*</em></span><input type="tel" name="phone" required autoComplete="tel" inputMode="tel" /></label>
+				<label className="field"><span>Email</span><input type="email" name="email" autoComplete="email" /></label>
+				<label className="field"><span>Organisation</span><input type="text" name="organisation" autoComplete="organization" /></label>
+				<label className="field field--full"><span>I’m interested in</span>
+					<select name="service" defaultValue={ selected }>
+						<option value="">Choose a service</option>
+						{ options.map( ( o ) => <option key={ o } value={ o }>{ o }</option> ) }
+					</select>
+				</label>
+				{ ! compact && (
+					<label className="field field--full"><span>How can we help?</span><textarea name="message" rows="4" placeholder="e.g. 40 laptops for a new computer lab, CCTV for two floors, AMC for our office…" /></label>
+				) }
+			</div>
+			<button className="btn btn--primary btn--block" type="submit"><Roll text="Request a call back" /> <Arrow /></button>
+			<p className="form__note">Prefer to talk? Call { contact.phone }. Your details are only used to respond to this enquiry.</p>
+		</form>
+	);
+}

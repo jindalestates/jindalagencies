@@ -1,6 +1,6 @@
 # Jindal Agencies — WordPress theme
 
-Custom theme for [jindalagencies.co.in](https://jindalagencies.co.in/). No page builder, no build step.
+Custom theme for [jindalagencies.co.in](https://jindalagencies.co.in/). No page builder. The front end is React (the copy bundled with WordPress); PHP only supplies content and handles the form.
 
 **Requirements:** WordPress 6.5+, PHP 8.1+.
 
@@ -18,6 +18,17 @@ Update later with `git -C wp-content/themes/jindal pull`.
 Without SSH: download the ZIP from GitHub and upload it under **Appearance → Themes → Add New → Upload Theme**.
 
 Then activate **Jindal Agencies** (back up the site first) and test the enquiry form.
+
+## Development
+
+```bash
+npm install
+npm run build   # or: npm run watch
+```
+
+Source is in `src/`. The built file `assets/build/app.js` is committed, so the server needs no Node. Rebuild and commit it after changing anything in `src/`.
+
+Pages are drawn in the browser, so visitors and crawlers need JavaScript to see the full content.
 
 ## What the theme expects
 

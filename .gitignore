@@ -5,3 +5,4 @@ Thumbs.db
 *.sql
 .env
 wp-config.php
+node_modules/

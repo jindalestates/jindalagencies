@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 define( 'JINDAL_VERSION', '1.0.0' );
 
 require_once __DIR__ . '/inc/data.php';
-require_once __DIR__ . '/inc/icons.php';
+require_once __DIR__ . '/inc/app.php';
 require_once __DIR__ . '/inc/enquiry.php';
 
 add_action(
@@ -35,7 +35,7 @@ add_action(
 		$dir = get_template_directory();
 		wp_enqueue_style( 'jindal-fonts', 'https://fonts.googleapis.com/css2?family=Mona+Sans:wght@300..800&display=swap', array(), null );
 		wp_enqueue_style( 'jindal', $uri . '/assets/css/main.css', array( 'jindal-fonts' ),JINDAL_VERSION . '.' . filemtime( $dir . '/assets/css/main.css' ) );
-		wp_enqueue_script( 'jindal', $uri . '/assets/js/main.js', array(), JINDAL_VERSION . '.' . filemtime( $dir . '/assets/js/main.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		wp_enqueue_script( 'jindal', $uri . '/assets/build/app.js', array( 'wp-element' ), JINDAL_VERSION . '.' . filemtime( $dir . '/assets/build/app.js' ), true );
 
 		// The theme renders its own layouts; drop block-library CSS on pages that don't use blocks.
 		if ( jindal_is_designed_page() ) {
@@ -175,20 +175,6 @@ function jindal_service_url( $slug ) {
 	return jindal_url( 'our-services/' . $slug );
 }
 
-/** Responsive image from the media library, with a graceful fallback. */
-function jindal_img( $id, $size = 'large', $attr = array() ) {
-	$attr = wp_parse_args( $attr, array( 'loading' => 'lazy', 'decoding' => 'async' ) );
-	if ( $id && wp_attachment_is_image( $id ) ) {
-		return wp_get_attachment_image( $id, $size, false, $attr );
-	}
-	return '';
-}
-
-function jindal_img_url( $id, $size = 'large' ) {
-	$src = $id ? wp_get_attachment_image_url( $id, $size ) : '';
-	return $src ? $src : '';
-}
-
 /** Primary navigation structure (used when no menu is assigned). */
 function jindal_nav_items() {
 	$services = array();
@@ -204,33 +190,6 @@ function jindal_nav_items() {
 		array( 'label' => 'Clients', 'url' => jindal_url( 'about-us/clients-testimonials' ), 'slug' => 'clients-testimonials' ),
 		array( 'label' => 'Contact', 'url' => jindal_url( 'contact' ), 'slug' => 'contact' ),
 	);
-}
-
-function jindal_is_current( $item ) {
-	if ( '' === $item['slug'] ) {
-		return is_front_page();
-	}
-	if ( ! is_page() ) {
-		return false;
-	}
-	$slug = get_post_field( 'post_name', get_queried_object_id() );
-	if ( $slug === $item['slug'] ) {
-		return true;
-	}
-	if ( ! empty( $item['children'] ) ) {
-		foreach ( $item['children'] as $child ) {
-			if ( $child['slug'] === $slug ) {
-				return true;
-			}
-		}
-	}
-	return false;
-}
-
-/** Page header with title, lead and breadcrumb. */
-function jindal_page_hero( $title, $lead = '', $eyebrow = '', $crumbs = array() ) {
-	set_query_var( 'jindal_hero', compact( 'title', 'lead', 'eyebrow', 'crumbs' ) );
-	get_template_part( 'template-parts/page-hero' );
 }
 
 /** Keep the old builder's raw shortcodes out of excerpts and generic pages if the plugin is off. */

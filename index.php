@@ -1,51 +1,52 @@
 <?php
 /**
- * Fallback for posts, archives and search.
+ * The only template: a document shell. React (src/) renders every view.
  *
  * @package jindal
  */
 
-get_header();
-
-if ( is_singular() ) {
-	while ( have_posts() ) {
-		the_post();
-		jindal_page_hero( get_the_title(), get_the_date() );
-		echo '<section class="section"><div class="container prose">';
-		if ( has_post_thumbnail() ) {
-			the_post_thumbnail( 'large', array( 'class' => 'rounded-img' ) );
-		}
-		the_content();
-		echo '</div></section>';
-	}
-} else {
-	$title = is_search() ? sprintf( 'Search results for “%s”', get_search_query() ) : ( is_home() ? 'News & updates' : wp_strip_all_tags( get_the_archive_title() ) );
-	jindal_page_hero( $title );
-	echo '<section class="section"><div class="container">';
-	if ( have_posts() ) {
-		echo '<div class="post-grid">';
-		while ( have_posts() ) {
-			the_post();
-			?>
-			<article class="post-card">
-				<?php if ( has_post_thumbnail() ) : ?>
-					<a class="post-card__media" href="<?php the_permalink(); ?>"><?php the_post_thumbnail( 'medium_large' ); ?></a>
-				<?php endif; ?>
-				<div class="post-card__body">
-					<p class="post-card__date"><?php echo esc_html( get_the_date() ); ?></p>
-					<h2 class="post-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
-					<p><?php echo esc_html( wp_trim_words( wp_strip_all_tags( strip_shortcodes( get_the_content() ) ), 24 ) ); ?></p>
-				</div>
-			</article>
-			<?php
-		}
-		echo '</div>';
-		the_posts_pagination();
-	} else {
-		echo '<p>Nothing found.</p>';
-	}
-	echo '</div></section>';
-}
-
-get_template_part( 'template-parts/cta' );
-get_footer();
+$data = jindal_app_data();
+?><!doctype html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo( 'charset' ); ?>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Motion flags before first paint: intro on first visit, failsafe reveal. */
+(function () {
+	var d = document.documentElement;
+	try {
+		if ( window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) { return; }
+		d.classList.add( 'motion' );
+		if ( ! sessionStorage.getItem( 'jindal-seen' ) ) { d.classList.add( 'is-preloading' ); }
+	} catch ( e ) {}
+	setTimeout( function () { d.classList.add( 'is-ready' ); d.classList.remove( 'is-preloading' ); }, 4000 );
+})();
+</script>
+<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+<div class="curtain" aria-hidden="true">
+	<div class="container curtain__inner">
+		<span class="curtain__word">Jindal Agencies</span>
+		<span class="curtain__count">0</span>
+	</div>
+</div>
+<div id="jindal-root"></div>
+<noscript>
+	<div class="container prose" style="padding-block: 4rem;">
+		<h1><?php echo esc_html( is_front_page() ? get_bloginfo( 'name' ) : wp_get_document_title() ); ?></h1>
+		<p><?php echo esc_html( jindal_meta_description() ); ?></p>
+		<p>Call <?php echo esc_html( jindal_contact( 'phone' ) ); ?> or email <?php echo esc_html( jindal_contact( 'email' ) ); ?>.</p>
+		<ul>
+			<?php foreach ( jindal_nav_items() as $item ) : ?>
+				<li><a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['label'] ); ?></a></li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+</noscript>
+<script>window.jindalData = <?php echo wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ); ?>;</script>
+<?php wp_footer(); ?>
+</body>
+</html>
