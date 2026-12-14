@@ -35,7 +35,6 @@ add_action(
 		$dir = get_template_directory();
 		wp_enqueue_style( 'jindal-fonts', 'https://fonts.googleapis.com/css2?family=Mona+Sans:wght@300..800&display=swap', array(), null );
 		wp_enqueue_style( 'jindal', $uri . '/assets/css/main.css', array( 'jindal-fonts' ),JINDAL_VERSION . '.' . filemtime( $dir . '/assets/css/main.css' ) );
-		wp_enqueue_style( 'jindal-glass', $uri . '/assets/css/glass-surface.css', array( 'jindal' ), JINDAL_VERSION );
 		wp_enqueue_script( 'jindal', $uri . '/assets/build/app.js', array( 'wp-element' ), JINDAL_VERSION . '.' . filemtime( $dir . '/assets/build/app.js' ), true );
 
 		// The theme renders its own layouts; drop block-library CSS on pages that don't use blocks.

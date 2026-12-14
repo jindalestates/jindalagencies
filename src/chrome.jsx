@@ -1,5 +1,4 @@
 /* Header, footer, page heading, closing call-to-action and cursor. */
-import GlassSurface from './GlassSurface';
 import { data, contact, services, urls, quoteHref } from './data';
 import { motion, fine, doc, useScroll, useReveal } from './motion';
 import { cx, Icon, Arrow, Img, ParallaxImg, Roll, Words, Chars, Fade } from './ui';
@@ -206,13 +205,5 @@ export function Cursor() {
 		document.addEventListener( 'mouseup', () => cursor.classList.remove( 'is-down' ) );
 	}, [] );
 	if ( ! fine || ! motion ) { return null; }
-	return (
-		<div ref={ ref } className="cursor" aria-hidden="true">
-			<div className="cursor__glass">
-				{ /* Only Chromium can bend light here; elsewhere the component's frosted look is far cheaper than its page copy. */ }
-				<GlassSurface width={ 96 } height={ 96 } borderRadius={ 48 } distortionScale={ 0 } displace={ 0.5 } backgroundOpacity={ 0.1 } refraction={ !! window.chrome } />
-			</div>
-			<span ref={ label } className="cursor__label" />
-		</div>
-	);
+	return <div ref={ ref } className="cursor" aria-hidden="true"><span ref={ label } className="cursor__label" /></div>;
 }

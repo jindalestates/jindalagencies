@@ -1,5 +1,5 @@
 import { data, contact, services, urls, quoteHref, pad } from '../data';
-import { motion, fine, clamp, smooth, reel, useScroll, useReveal } from '../motion';
+import { motion, fine, clamp, smooth, reel, pager, useScroll, useReveal } from '../motion';
 import { cx, Icon, Arrow, Img, Words, Chars, Reveal, Fade, LinkArrow } from '../ui';
 import { EnquiryForm } from '../form';
 import { Cta } from '../chrome';
@@ -114,56 +114,142 @@ function KineticRow( { words, dir, outline } ) {
 	);
 }
 
-/* Service index with a preview image that follows the cursor. */
-function ServiceRow( { s, n, onEnter } ) {
+/* Services as a scroll-driven stack: the stage stays pinned while each service slides through diagonally. */
+function ServiceShowcase() {
+	const root = useRef( null );
+	useScroll( () => {
+		const el = root.current;
+		if ( ! el || ! motion ) { return; }
+		const room = el.offsetHeight - el.firstElementChild.offsetHeight;
+		if ( room <= 0 ) { return; }
+		const p = clamp( -el.getBoundingClientRect().top / room, 0, 1 ) * ( services.length - 1 );
+		el.querySelectorAll( '.show__item' ).forEach( ( item, i ) => {
+			const d = i - p;
+			const away = Math.abs( d );
+			item.style.setProperty( '--d', d.toFixed( 4 ) );
+			item.style.setProperty( '--away', Math.min( away, 1 ).toFixed( 4 ) );
+			item.style.visibility = away > 1.6 ? 'hidden' : 'visible';
+			item.classList.toggle( 'is-active', away < 0.5 );
+		} );
+	} );
+	/* Magnetic scrolling: one service per screen. */
+	useEffect( () => {
+		if ( ! motion ) { return undefined; }
+		const last = services.length - 1;
+		const measure = () => {
+			const el = root.current;
+			const top = el.getBoundingClientRect().top + window.pageYOffset;
+			const room = el.offsetHeight - el.firstElementChild.offsetHeight;
+			return { top, room, step: room / last };
+		};
+		let raf = 0;
+		const jump = ( y ) => window.scrollTo( { top: y, behavior: 'instant' } );
+		const stop = () => { cancelAnimationFrame( raf ); raf = 0; };
+		/* One eased glide from where the page is to the next service. */
+		const glide = ( y ) => {
+			stop();
+			if ( smooth.on ) { smooth.to( window.pageYOffset, true ); }
+			const from = window.pageYOffset;
+			let start = null;
+			const frame = ( now ) => {
+				if ( null === start ) { start = now; }
+				const t = clamp( ( now - start ) / 850, 0, 1 );
+				const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow( -2 * t + 2, 3 ) / 2;
+				jump( from + ( y - from ) * eased );
+				raf = t < 1 ? requestAnimationFrame( frame ) : 0;
+			};
+			raf = requestAnimationFrame( frame );
+		};
+		let wheelAt = 0;
+		let size = 0;
+		/* Wheel and trackpad: one gesture moves one service. Everything until the wheel goes quiet,
+		   including trackpad momentum, is swallowed; a clearly harder second push counts as new. */
+		const page = ( delta ) => {
+			const now = performance.now();
+			const amount = Math.abs( delta );
+			const same = now - wheelAt < 220 && ! ( amount > 40 && amount > size * 2.5 );
+			if ( raf ) {
+				wheelAt = now;
+				size = amount;
+				return true;
+			}
+			const { top, room, step } = measure();
+			const y = smooth.on ? smooth.target() : window.pageYOffset;
+			const end = top + room;
+			const down = delta > 0;
+			const inside = y > top - 2 && y < end + 2;
+			const entering = down ? y < top - 2 && y + delta >= top : y > end + 2 && y + delta <= end;
+			if ( ! inside && ! entering ) { return false; }
+			wheelAt = now;
+			size = amount;
+			if ( same ) { return true; }
+			let to;
+			if ( entering ) {
+				to = down ? 0 : last;
+			} else {
+				const at = ( y - top ) / step;
+				to = down ? Math.floor( at + 0.02 ) + 1 : Math.ceil( at - 0.02 ) - 1;
+				if ( to < 0 || to > last ) { return false; }
+			}
+			glide( top + to * step );
+			return true;
+		};
+		/* Touch, keyboard and scrollbar: settle on the next service once scrolling stops. */
+		let timer = 0;
+		let touching = false;
+		let prev = window.pageYOffset;
+		let dir = 1;
+		const settle = () => {
+			if ( touching || raf ) { return; }
+			const { top, step } = measure();
+			const at = ( window.pageYOffset - top ) / step;
+			if ( at <= -0.4 || at >= last + 0.4 || ( at < 0 && dir < 0 ) || ( at > last && dir > 0 ) ) { return; }
+			const to = clamp( dir > 0 ? Math.ceil( at - 0.05 ) : Math.floor( at + 0.05 ), 0, last );
+			if ( Math.abs( to - at ) * step > 2 ) { glide( top + to * step ); }
+		};
+		const wait = () => { clearTimeout( timer ); timer = setTimeout( settle, 140 ); };
+		const onScroll = () => {
+			const y = window.pageYOffset;
+			if ( y !== prev ) { dir = y > prev ? 1 : -1; prev = y; }
+			wait();
+		};
+		const down = () => { touching = true; stop(); clearTimeout( timer ); };
+		const up = () => { touching = false; wait(); };
+		pager.current = page;
+		window.addEventListener( 'scroll', onScroll, { passive: true } );
+		window.addEventListener( 'touchstart', down, { passive: true } );
+		window.addEventListener( 'touchend', up, { passive: true } );
+		window.addEventListener( 'touchcancel', up, { passive: true } );
+		return () => {
+			pager.current = null;
+			stop();
+			clearTimeout( timer );
+			window.removeEventListener( 'scroll', onScroll );
+			window.removeEventListener( 'touchstart', down );
+			window.removeEventListener( 'touchend', up );
+			window.removeEventListener( 'touchcancel', up );
+		};
+	}, [] );
+	/* Keyboard users: bring the focused service to the centre. */
+	const bring = ( i ) => () => {
+		const el = root.current;
+		if ( ! motion || el.querySelectorAll( '.show__item' )[ i ].classList.contains( 'is-active' ) ) { return; }
+		const room = el.offsetHeight - el.firstElementChild.offsetHeight;
+		smooth.to( el.getBoundingClientRect().top + window.pageYOffset + room * i / ( services.length - 1 ), true );
+	};
 	return (
-		<Reveal as="a" className="svc" href={ s.url } data-cursor="View" onMouseEnter={ onEnter }>
-			<span className="svc__num">{ pad( n ) }</span>
-			<span className="svc__thumb"><Img image={ s.image.thumb } alt="" sizes="96px" /></span>
-			<span className="svc__title">{ s.title }</span>
-			<span className="svc__tag">{ s.tag }</span>
-			<span className="svc__arrow"><Arrow /></span>
-		</Reveal>
-	);
-}
-function ServiceIndex() {
-	const preview = useRef( null );
-	const state = useRef( { px: 0, py: 0, tx: 0, ty: 0, on: false, raf: 0 } );
-	const follow = fine && motion;
-	const frame = () => {
-		const s = state.current;
-		const el = preview.current;
-		if ( ! el ) { return; }
-		const dx = s.tx - s.px;
-		s.px += dx * 0.14;
-		s.py += ( s.ty - s.py ) * 0.14;
-		el.style.transform = 'translate3d(' + s.px.toFixed( 1 ) + 'px,' + s.py.toFixed( 1 ) + 'px,0) rotate(' + clamp( dx * 0.04, -7, 7 ).toFixed( 2 ) + 'deg)';
-		s.raf = s.on || Math.abs( dx ) > 0.5 ? requestAnimationFrame( frame ) : 0;
-	};
-	const move = ( e ) => {
-		if ( ! follow ) { return; }
-		const s = state.current;
-		const el = preview.current;
-		s.tx = e.clientX - el.offsetWidth / 2;
-		s.ty = e.clientY - el.offsetHeight / 2;
-		if ( ! s.on ) { s.px = s.tx; s.py = s.ty; }
-		s.on = true;
-		el.classList.add( 'is-on' );
-		if ( ! s.raf ) { s.raf = requestAnimationFrame( frame ); }
-	};
-	const leave = () => { state.current.on = false; preview.current.classList.remove( 'is-on' ); };
-	const show = ( i ) => () => {
-		if ( follow ) { preview.current.firstElementChild.style.transform = 'translate3d(0,' + -i * preview.current.offsetHeight + 'px,0)'; }
-	};
-	return (
-		<div className="svc-wrap">
-			<div className="svc-list" onMouseMove={ move } onMouseLeave={ leave }>
-				{ services.map( ( s, i ) => <ServiceRow key={ s.slug } s={ s } n={ i + 1 } onEnter={ show( i ) } /> ) }
-			</div>
-			<div ref={ preview } className="svc-preview" aria-hidden="true">
-				<div className="svc-preview__strip">
-					{ services.map( ( s ) => <Img key={ s.slug } image={ s.image.large } alt="" sizes="340px" /> ) }
-				</div>
+		<div ref={ root } className={ cx( 'show', ! motion && 'show--static' ) } style={ { '--n': services.length } }>
+			<div className="show__stage">
+				{ services.map( ( s, i ) => (
+					<article key={ s.slug } className={ cx( 'show__item', 0 === i && 'is-active' ) } style={ { '--d': i, '--away': Math.min( i, 1 ) } }>
+						<h3 className="show__title">{ s.title }</h3>
+						<div className="show__card">
+							<a className="show__media" href={ s.url } data-cursor="View" tabIndex={ -1 } aria-hidden="true"><Img image={ s.image.large } alt="" sizes="(max-width: 900px) 80vw, 560px" /></a>
+							<a className="show__go" href={ s.url } aria-label={ 'View ' + s.title } onFocus={ bring( i ) }><Arrow /></a>
+						</div>
+						<p className="show__text"><span className="show__count">{ pad( i + 1 ) } / { pad( services.length ) }</span>{ s.short || s.intro }</p>
+					</article>
+				) ) }
 			</div>
 		</div>
 	);
@@ -384,13 +470,15 @@ export default function Home() {
 				<KineticRow dir={ -1 } words={ [ 'Supply', 'Installation', 'AMC', 'Repairs', 'Support' ] } />
 				<KineticRow dir={ 1 } words={ services.map( ( s ) => s.tag ) } outline />
 			</section>
-			<section className="section" id="services">
+			<section className="section section--dark show-section" id="services">
 				<div className="container">
 					<div className="section-head">
 						<Fade as="h2" className="section-title">Our Services<sup>({ pad( services.length ) })</sup></Fade>
 						<p className="section-head__aside">Desktops, laptops and complete IT solutions across India — from a single device to an entire campus.</p>
 					</div>
-					<ServiceIndex />
+				</div>
+				<ServiceShowcase />
+				<div className="container">
 					<p className="work-more"><LinkArrow href={ urls.services }>See All Services</LinkArrow></p>
 				</div>
 			</section>

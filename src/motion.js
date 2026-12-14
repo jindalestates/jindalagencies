@@ -73,6 +73,8 @@ export function useParallax( strength ) {
 export const smooth = { on: false, target: () => window.pageYOffset, to: ( y ) => window.scrollTo( 0, y ) };
 /* The "Why choose us" reel registers itself here so it gets wheel events first. */
 export const reel = { current: null };
+/* The services showcase registers here to move one service per wheel gesture. */
+export const pager = { current: null };
 
 function startSmooth() {
 	let cur = window.pageYOffset;
@@ -140,10 +142,11 @@ export function startMotion() {
 	if ( motion && fine ) { startSmooth(); }
 
 	window.addEventListener( 'wheel', ( e ) => {
-		if ( ! reel.current && ! smooth.on ) { return; }
+		if ( ! pager.current && ! reel.current && ! smooth.on ) { return; }
 		if ( e.ctrlKey || e.defaultPrevented || document.body.classList.contains( 'nav-open' ) ) { return; }
 		const delta = e.deltaY * ( 1 === e.deltaMode ? 40 : 2 === e.deltaMode ? window.innerHeight : 1 );
 		if ( ! delta || scrollsInside( e.target, delta ) ) { return; }
+		if ( pager.current && pager.current( delta ) ) { e.preventDefault(); return; }
 		if ( reel.current && reel.current.wheel( delta ) ) { e.preventDefault(); return; }
 		if ( ! smooth.on ) { return; }
 		e.preventDefault();
