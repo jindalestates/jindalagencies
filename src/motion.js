@@ -123,6 +123,20 @@ function scrollsInside( el, dy ) {
 }
 
 export function startMotion() {
+	/* The WhatsApp button rises while a big wordmark sits under it. */
+	const wordmarks = () => document.querySelectorAll( '.hero__wordmark, .site-footer__wordmark' );
+	const lift = () => {
+		const vh = window.innerHeight;
+		const under = Array.from( wordmarks() ).some( ( w ) => {
+			const r = w.getBoundingClientRect();
+			return r.top < vh && r.bottom > vh - 260;
+		} );
+		doc.classList.toggle( 'wa-raised', under );
+	};
+	window.addEventListener( 'scroll', lift, { passive: true } );
+	window.addEventListener( 'resize', lift );
+	lift();
+
 	if ( motion && fine ) { startSmooth(); }
 
 	window.addEventListener( 'wheel', ( e ) => {
