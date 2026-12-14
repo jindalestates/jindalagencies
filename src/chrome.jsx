@@ -197,7 +197,7 @@ export function Cursor() {
 		document.addEventListener( 'mouseover', ( e ) => {
 			const view = e.target.closest( '[data-cursor]' );
 			cursor.classList.toggle( 'is-view', !! view );
-			cursor.classList.toggle( 'is-link', ! view && !! e.target.closest( 'a, button, summary, label, [role="tab"]' ) );
+			cursor.classList.toggle( 'is-link', ! view && !! e.target.closest( 'a:not(.show__media), button, summary, label, [role="tab"]' ) );
 			cursor.classList.toggle( 'is-hidden', !! e.target.closest( 'input, textarea, select, iframe, [class*="chaty"]' ) );
 			label.current.textContent = view ? view.getAttribute( 'data-cursor' ) : '';
 		} );

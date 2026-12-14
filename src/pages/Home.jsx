@@ -244,7 +244,7 @@ function ServiceShowcase() {
 					<article key={ s.slug } className={ cx( 'show__item', 0 === i && 'is-active' ) } style={ { '--d': i, '--away': Math.min( i, 1 ) } }>
 						<h3 className="show__title">{ s.title }</h3>
 						<div className="show__card">
-							<a className="show__media" href={ s.url } data-cursor="View" tabIndex={ -1 } aria-hidden="true"><Img image={ s.image.large } alt="" sizes="(max-width: 900px) 80vw, 560px" /></a>
+							<a className="show__media" href={ s.url } tabIndex={ -1 } aria-hidden="true"><Img image={ s.image.large } alt="" sizes="(max-width: 900px) 80vw, 560px" /></a>
 							<a className="show__go" href={ s.url } aria-label={ 'View ' + s.title } onFocus={ bring( i ) }><Arrow /></a>
 						</div>
 						<p className="show__text"><span className="show__count">{ pad( i + 1 ) } / { pad( services.length ) }</span>{ s.short || s.intro }</p>
