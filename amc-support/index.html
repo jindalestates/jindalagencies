@@ -5,16 +5,15 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
-/* Motion flags before first paint: curtain on page change, intro on first visit, failsafe reveal. */
+/* Motion flags before first paint: intro on first visit, failsafe reveal. */
 (function () {
 	var d = document.documentElement;
 	try {
 		if ( window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) { return; }
 		d.classList.add( 'motion' );
-		if ( sessionStorage.getItem( 'jindal-nav' ) ) { d.classList.add( 'is-entering' ); }
-		else if ( ! sessionStorage.getItem( 'jindal-seen' ) ) { d.classList.add( 'is-preloading' ); }
+		if ( ! sessionStorage.getItem( 'jindal-seen' ) ) { d.classList.add( 'is-preloading' ); }
 	} catch ( e ) {}
-	setTimeout( function () { d.classList.add( 'is-ready' ); d.classList.remove( 'is-entering', 'is-preloading' ); }, 4000 );
+	setTimeout( function () { d.classList.add( 'is-ready' ); d.classList.remove( 'is-preloading' ); }, 4000 );
 })();
 </script>
 <title>Annual Maintenance Contracts (AMCs) &amp; Support - Jindal Agencies</title>
@@ -55,7 +54,7 @@
 
 
 <link rel='stylesheet' id='jindal-fonts-css' href='https://fonts.googleapis.com/css2?family=Mona+Sans:wght@300..800&#038;display=swap' media='all' />
-<link rel='stylesheet' id='jindal-css' href='../wp-content/themes/jindal/assets/css/main.css?v=1796988277408' media='all' />
+<link rel='stylesheet' id='jindal-css' href='../wp-content/themes/jindal/assets/css/main.css?v=1797231311148' media='all' />
 
 
 
@@ -71,313 +70,31 @@
 
 	
 	</head>
-<body class="wp-singular page-template-default page page-id-2091 page-parent wp-custom-logo wp-embed-responsive wp-theme-jindal no-js bt_bb_plugin_active bt_bb_fe_preview_toggle is-designed">
-<a class="skip-link" href="#main">Skip to content</a>
+<body class="wp-singular page-template-default page page-id-2091 page-parent wp-custom-logo wp-embed-responsive wp-theme-jindal bt_bb_plugin_active bt_bb_fe_preview_toggle is-designed">
 <div class="curtain" aria-hidden="true">
 	<div class="container curtain__inner">
 		<span class="curtain__word">Jindal Agencies</span>
-		<span class="curtain__count" data-curtain-count>0</span>
+		<span class="curtain__count">0</span>
 	</div>
 </div>
-
-<header class="site-header" data-header>
-	<div class="container site-header__inner">
-		<a class="brand" href="../" aria-label="Jindal Agencies — home">
-			<img width="293" height="134" src="../wp-content/uploads/2025/08/IMG_4420-e1755111550960.png" class="brand__logo" alt="Jindal Agencies" loading="eager" decoding="async" sizes="200px" />		</a>
-
-		<nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
-			<ul class="site-nav__list">
-																			<li class="site-nav__item has-children">
-						<a href="../our-services/">Services<svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></a>
-													<button class="submenu-toggle" type="button" aria-expanded="false" data-submenu-toggle><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg><span class="sr-only">Show services</span></button>
-							<div class="submenu">
-								<ul>
-																													<li>
-											<a href="../our-services/personal-computing-solutions-computers-laptops/">
-												<span class="submenu__icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9H4z"/><path d="M2 19h20"/><path d="M4 15l-2 4"/><path d="M20 15l2 4"/></svg></span>
-												<span><strong>Personal Computing Solutions</strong><small>Computers &amp; Laptops</small></span>
-											</a>
-										</li>
-																													<li>
-											<a href="../our-services/interactive-display-visual-solutions-interactive-led-projectors/">
-												<span class="submenu__icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 16v5"/><path d="M15.5 8.5l-4 3-2-1.5"/></svg></span>
-												<span><strong>Interactive Displays &amp; Projectors</strong><small>Interactive LED &amp; Projectors</small></span>
-											</a>
-										</li>
-																													<li>
-											<a href="../our-services/cctv-cameras-security-solutions/">
-												<span class="submenu__icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7l12-3 2 7-12 3z"/><path d="M17 8l4-1v6l-4-1"/><path d="M6 14l1 3h-4"/><path d="M3 21v-4"/></svg></span>
-												<span><strong>CCTV &amp; Security Solutions</strong><small>Surveillance</small></span>
-											</a>
-										</li>
-																													<li>
-											<a href="../our-services/communication-systems-epabx/">
-												<span class="submenu__icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
-												<span><strong>Communication Systems (EPABX)</strong><small>EPABX &amp; Intercom</small></span>
-											</a>
-										</li>
-																													<li>
-											<a href="../our-services/power-protection-stabilizers-ups/">
-												<span class="submenu__icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
-												<span><strong>Power Protection</strong><small>Stabilizers &amp; UPS</small></span>
-											</a>
-										</li>
-																													<li>
-											<a href="../our-services/networking-products-services/">
-												<span class="submenu__icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5M5 17v-2a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v2"/></svg></span>
-												<span><strong>Networking Products &amp; Services</strong><small>LAN, Wi-Fi &amp; Security</small></span>
-											</a>
-										</li>
-																													<li>
-											<a href="../our-services/refurbished-products/">
-												<span class="submenu__icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-2.7L7 9.5"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.6-2.7l-1.2-2.1"/><path d="M14 16l-3 3 3 3"/><path d="M8.3 13.6L7 9.5l-4 1.2"/><path d="M9.3 5.6l1.1-1.9a1.8 1.8 0 0 1 3.1 0l3.9 6.8"/><path d="M13.4 9.4l4.1 1.1 1.1-4.1"/></svg></span>
-												<span><strong>Refurbished Products</strong><small>Certified refurbished</small></span>
-											</a>
-										</li>
-																	</ul>
-								<a class="submenu__all" href="../our-services/"><span>View all services</span> <svg class="icon icon--arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-							</div>
-											</li>
-														<li class="site-nav__item is-current">
-						<a href="../amc-support/" aria-current="page">AMC &amp; Support</a>
-											</li>
-														<li class="site-nav__item">
-						<a href="../about-us/">About</a>
-											</li>
-														<li class="site-nav__item">
-						<a href="../why-choose-jindal-agencies/">Why Us</a>
-											</li>
-														<li class="site-nav__item">
-						<a href="../about-us/clients-testimonials/">Clients</a>
-											</li>
-														<li class="site-nav__item">
-						<a href="../contact/">Contact</a>
-											</li>
-							</ul>
-			<div class="site-nav__cta">
-				<a class="btn btn--secondary" href="tel:+919821012221"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg> +91 98210 12221</a>
-				<a class="btn btn--primary" href="mailto:hitesh@jindalagencies.co.in?subject=Quote%20request">Get a quote</a>
-			</div>
-		</nav>
-
-		<div class="header-actions">
-			<a class="btn btn--ghost" href="tel:+919821012221">+91 98210 12221</a>
-			<a class="btn btn--primary" href="mailto:hitesh@jindalagencies.co.in?subject=Quote%20request">Get a quote</a>
-			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-				<span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span><span class="nav-toggle__open" hidden>
-				</span><span class="nav-toggle__close" hidden></span>
-				<span class="sr-only">Menu</span>
-			</button>
-		</div>
+<div id="jindal-root"></div>
+<noscript>
+	<div class="container prose" style="padding-block: 4rem;">
+		<h1>Annual Maintenance Contracts (AMCs) &amp; Support - Jindal Agencies</h1>
+		<p>Preventive and comprehensive Annual Maintenance Contracts for computers, laptops, CCTV, projectors and interactive LEDs, with guaranteed response times.</p>
+		<p>Call +91 98210 12221 or email hitesh@jindalagencies.co.in.</p>
+		<ul>
+							<li><a href="../">Home</a></li>
+							<li><a href="../our-services/">Services</a></li>
+							<li><a href="../amc-support/">AMC &amp; Support</a></li>
+							<li><a href="../about-us/">About</a></li>
+							<li><a href="../why-choose-jindal-agencies/">Why Us</a></li>
+							<li><a href="../about-us/clients-testimonials/">Clients</a></li>
+							<li><a href="../contact/">Contact</a></li>
+					</ul>
 	</div>
-</header>
-
-<main id="main" class="site-main">
-<section class="page-hero">
-	<div class="hero__bg" aria-hidden="true"></div>
-	<div class="container">
-		<nav class="breadcrumb" aria-label="Breadcrumb">
-			<ol>
-									<li><a href="../">Home</a></li>
-								<li aria-current="page">Annual Maintenance Contracts &amp; Support</li>
-			</ol>
-		</nav>
-		<h1 class="page-hero__title">Annual Maintenance Contracts &amp; Support</h1>
-	</div>
-</section>
-
-<section class="section">
-	<div class="container">
-		<div class="section-head">
-			<div>
-				<h2 class="section-title">What every AMC includes</h2>
-			</div>
-			<p class="section-head__aside">Covers computers, laptops, CCTV, projectors, interactive LEDs, networking and power equipment.</p>
-		</div>
-		<div class="card-grid card-grid--3">
-							<div class="card">
-					<span class="card__icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
-					<h3>360° coverage</h3>
-					<p>Preventive and comprehensive plans for computers, laptops, CCTV, projectors and interactive LEDs.</p>
-				</div>
-							<div class="card">
-					<span class="card__icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
-					<h3>Guaranteed response times</h3>
-					<p>On-call support, remote assistance and prompt on-site visits.</p>
-				</div>
-							<div class="card">
-					<span class="card__icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg></span>
-					<h3>Proactive maintenance</h3>
-					<p>Scheduled preventive maintenance, performance audits and regular health checks.</p>
-				</div>
-							<div class="card">
-					<span class="card__icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 13.6 13.6 22l-2.3-2.3a4 4 0 0 0-5-5L2 10.4 10.4 2z" transform="scale(.9) translate(1.3 1.3)"/></svg></span>
-					<h3>Troubleshooting &amp; repairs</h3>
-					<p>Hardware fixes, software and firmware updates, and spare-part replacement.</p>
-				</div>
-							<div class="card">
-					<span class="card__icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="M8.5 12l2.3 2.3 4.7-4.6"/></svg></span>
-					<h3>Expert team</h3>
-					<p>Certified engineers with over 30 years of experience in end-user computing.</p>
-				</div>
-							<div class="card">
-					<span class="card__icon"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-					<h3>Nationwide reach</h3>
-					<p>IT and networking AMC services across India with trained engineering staff.</p>
-				</div>
-					</div>
-	</div>
-</section>
-
-<section class="section">
-	<div class="container">
-		<div class="section-head section-head--center">
-			<h2 class="section-title">Preventive and comprehensive cover</h2>
-		</div>
-		<div class="plans">
-	<div class="plan reveal">
-		<h3 class="plan__name">Preventive AMC</h3>
-		<p class="plan__desc">Scheduled preventive maintenance and health checks.</p>
-		<p class="plan__price">Custom quote<small>Based on the assets covered</small></p>
-		<a class="btn btn--secondary btn--block" href="mailto:hitesh@jindalagencies.co.in?subject=Quote%20request">Request a quote <svg class="icon icon--arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-		<ul class="check-list">
-			<li><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg> Scheduled preventive maintenance</li>
-			<li><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg> Performance audits &amp; health checks</li>
-			<li><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg> Software &amp; firmware updates</li>
-			<li><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg> On-call &amp; remote assistance</li>
-		</ul>
-	</div>
-	<div class="plan plan--featured reveal">
-		<span class="plan__flag">Most complete</span>
-		<h3 class="plan__name">Comprehensive AMC</h3>
-		<p class="plan__desc">Everything in Preventive, plus repairs and spare parts.</p>
-		<p class="plan__price">Custom quote<small>Based on the assets covered</small></p>
-		<a class="btn btn--primary btn--block" href="mailto:hitesh@jindalagencies.co.in?subject=Quote%20request">Request a quote <svg class="icon icon--arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-		<ul class="check-list">
-			<li><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg> Everything in Preventive AMC</li>
-			<li><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg> Hardware troubleshooting &amp; repairs</li>
-			<li><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg> Spare-part replacement</li>
-			<li><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg> Prompt on-site technical support</li>
-			<li><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg> Guaranteed response times</li>
-		</ul>
-	</div>
-	<div class="plan reveal">
-		<h3 class="plan__name">Multi-site &amp; institutions</h3>
-		<p class="plan__desc">For institutions and multi-site organisations across India.</p>
-		<p class="plan__price">Let’s talk<small>Tailored to your locations</small></p>
-		<a class="btn btn--secondary btn--block" href="mailto:hitesh@jindalagencies.co.in?subject=Quote%20request">Talk to us <svg class="icon icon--arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-		<ul class="check-list">
-			<li><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg> Everything in Comprehensive AMC</li>
-			<li><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg> Pan-India engineer coverage</li>
-			<li><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg> Networking &amp; power equipment</li>
-			<li><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg> Dedicated support team</li>
-		</ul>
-	</div>
-</div>
-<p class="plans-note">Not sure which plan fits? Call <a href="tel:+919821012221">+91 98210 12221</a> and we’ll help you choose.</p>
-	</div>
-</section>
-
-<section class="section">
-	<div class="container">
-		<div class="section-head section-head--center">
-			<h2 class="section-title">Why organisations sign an AMC with us</h2>
-		</div>
-		<div class="card-grid card-grid--3">
-							<div class="card card--plain">
-					<h3>Time &amp; cost savings</h3>
-					<p>One decision that saves valuable time, at predictable, cost-effective rates.</p>
-				</div>
-							<div class="card card--plain">
-					<h3>Peace of mind</h3>
-					<p>No more firefighting — your systems stay up and running.</p>
-				</div>
-							<div class="card card--plain">
-					<h3>Dedicated support</h3>
-					<p>A committed team focused on 100% customer satisfaction.</p>
-				</div>
-					</div>
-	</div>
-</section>
-
-<section class="section section--dark cta cta--photo">
-	<div class="cta__bg" aria-hidden="true"><img src="../wp-content/themes/jindal/assets/img/cta-repair.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></div>
-	<div class="container cta__inner">
-		<h2 class="cta__title">Looking for a reliable IT partner?</h2>
-		<div class="cta__actions">
-			<a class="btn btn--light btn--lg" href="../contact/#enquiry">Contact us <svg class="icon icon--arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-			<a class="btn btn--outline-light btn--lg" href="tel:+919821012221">+91 98210 12221</a>
-		</div>
-	</div>
-</section>
-</main>
-
-<footer class="site-footer">
-	<div class="container">
-		<div class="site-footer__grid">
-			<div>
-				<h2 class="site-footer__title">Services</h2>
-				<ul class="site-footer__links">
-											<li><a href="../our-services/personal-computing-solutions-computers-laptops/">Personal Computing Solutions</a></li>
-											<li><a href="../our-services/interactive-display-visual-solutions-interactive-led-projectors/">Interactive Displays &amp; Projectors</a></li>
-											<li><a href="../our-services/cctv-cameras-security-solutions/">CCTV &amp; Security Solutions</a></li>
-											<li><a href="../our-services/communication-systems-epabx/">Communication Systems (EPABX)</a></li>
-									</ul>
-			</div>
-			<div>
-				<h2 class="site-footer__title">More services</h2>
-				<ul class="site-footer__links">
-											<li><a href="../our-services/power-protection-stabilizers-ups/">Power Protection</a></li>
-											<li><a href="../our-services/networking-products-services/">Networking Products &amp; Services</a></li>
-											<li><a href="../our-services/refurbished-products/">Refurbished Products</a></li>
-										<li><a href="../amc-support/">AMC &amp; Support</a></li>
-				</ul>
-			</div>
-			<div>
-				<h2 class="site-footer__title">Company</h2>
-				<ul class="site-footer__links">
-					<li><a href="../about-us/">About</a></li>
-					<li><a href="../why-choose-jindal-agencies/">Why choose us</a></li>
-					<li><a href="../about-us/clients-testimonials/">Clients</a></li>
-					<li><a href="../contact/">Contact</a></li>
-				</ul>
-			</div>
-			<div>
-				<h2 class="site-footer__title">Support</h2>
-				<ul class="site-footer__links">
-					<li><a href="tel:+919821012221">24/7 helpline</a></li>
-					<li><a href="https://wa.me/919821012221" target="_blank" rel="noopener">WhatsApp <svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
-					<li><a href="mailto:hitesh@jindalagencies.co.in">Email support</a></li><li><a href="https://www.instagram.com/jindalagencies.co.in/" target="_blank" rel="noopener">Instagram <svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
-					<li><a href="mailto:hitesh@jindalagencies.co.in?subject=Quote%20request">Request a quote</a></li>
-				</ul>
-			</div>
-			<div>
-				<h2 class="site-footer__title">Visit</h2>
-				<ul class="site-footer__links">
-											<li>Office no. 26, 4th Floor, Mahavir Chambers</li>
-											<li>333/337 Samuel Street</li>
-											<li>Mumbai – 400 003</li>
-										<li><a href="https://maps.google.com/?q=Mahavir+Chambers+Samuel+Street+Mumbai" target="_blank" rel="noopener">Open in Maps <svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
-				</ul>
-			</div>
-		</div>
-
-		<div class="site-footer__bottom">
-			<div class="site-footer__legal">
-				<a class="brand" href="../">
-					<img width="293" height="134" src="../wp-content/uploads/2025/08/IMG_4420-e1755111550960.png" class="brand__logo" alt="Jindal Agencies" loading="lazy" decoding="async" />				</a>
-				<span>© 2026 Jindal Agencies. Official partner for Apple, Dell, HP, Lenovo, ASUS.</span>
-			</div>
-			<div class="social"><a href="https://www.instagram.com/jindalagencies.co.in/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
-				<a href="https://wa.me/919821012221" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.7z"/><path d="M9 9.5c.3 1.6 1.9 3.6 4 4.5l1.2-1.1 2 .9c-.2 1.1-1.2 1.7-2.2 1.6-3-.4-5.9-3.2-6.3-6.2-.1-1 .5-2 1.6-2.2l.9 2z"/></svg></a>
-				<a href="tel:+919821012221" aria-label="Call"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
-				<a href="mailto:hitesh@jindalagencies.co.in" aria-label="Email"><svg class="icon " width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></a>
-			</div>
-		</div>
-	</div>
-	<p class="site-footer__wordmark" aria-hidden="true">Jindal Agencies</p>
-</footer>
-
+</noscript>
+<script>window.jindalData = {"view":"amc","current":"amc-support","service":"","contact":{"phone":"+91 98210 12221","phone_raw":"+919821012221","phone_2":"+91 80801 22221","phone_2_raw":"+918080122221","whatsapp":"919821012221","email":"hitesh@jindalagencies.co.in","hours":"10:00 AM – 6:00 PM","address_lines":["Office no. 26, 4th Floor, Mahavir Chambers","333/337 Samuel Street","Mumbai – 400 003"],"map_embed":"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3773.5616381094414!2d72.83345072555612!3d18.950787782228254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7ce244603e79f%3A0xdb258a8ec24a121c!2sMahavir%20Chambers!5e0!3m2!1sen!2sin","map_link":"https://maps.google.com/?q=Mahavir+Chambers+Samuel+Street+Mumbai"},"services":[{"title":"Personal Computing Solutions","tag":"Computers \u0026 Laptops","icon":"laptop","image":{"thumb":{"src":"../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-640x427.jpg","width":640,"height":427,"alt":"","srcSet":"../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-640x427.jpg 640w, ../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-1280x853.jpg 1280w, ../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-1536x1024.jpg 1536w, ../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-2048x1365.jpg 2048w, ../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-320x213.jpg 320w"},"card":{"src":"../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-1024x683.jpg","width":1024,"height":683,"alt":"","srcSet":"../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-640x427.jpg 640w, ../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-1280x853.jpg 1280w, ../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-1536x1024.jpg 1536w, ../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-2048x1365.jpg 2048w, ../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-320x213.jpg 320w"},"large":{"src":"../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-1280x853.jpg","width":1280,"height":853,"alt":"","srcSet":"../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-1280x853.jpg 1280w, ../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-640x427.jpg 640w, ../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-1536x1024.jpg 1536w, ../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-2048x1365.jpg 2048w, ../wp-content/uploads/2025/08/domenico-loia-hGV2TfOh0ns-unsplash-320x213.jpg 320w"}},"short":"Laptops, desktops and workstations from Apple, Dell, HP, ASUS and Lenovo — configured, deployed and supported.","intro":"End-to-end personal computing for individuals and enterprises. As partners of Apple, Dell, HP, ASUS and Lenovo, we supply the latest computers, laptops, workstations, notebooks and tablet PCs.","label":"Our expertise includes","items":[["Sales \u0026 supply","An extensive product range tailored to every user profile and workload."],["Customised configurations","Tailor-made setups with quick delivery and enterprise-scale fulfilment."],["Installation \u0026 deployment","OS setup, software installation, imaging, asset labelling and desk-side installation to reduce your IT workload."],["Optimisation \u0026 repairs","Virus removal, OS installs, RAM/SSD upgrades, data recovery, full system optimisation and repairs."],["Lifecycle management","Warranty handling, buyback of older systems, and flexible procurement — purchase, leasing or bundled IT packages."]],"slug":"personal-computing-solutions-computers-laptops","url":"../our-services/personal-computing-solutions-computers-laptops/"},{"title":"Interactive Displays \u0026 Projectors","tag":"Interactive LED \u0026 Projectors","icon":"display","image":{"thumb":{"src":"../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-640x427.jpg","width":640,"height":427,"alt":"","srcSet":"../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-640x427.jpg 640w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-1280x853.jpg 1280w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-1536x1024.jpg 1536w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-2048x1365.jpg 2048w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-320x213.jpg 320w"},"card":{"src":"../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-1024x683.jpg","width":1024,"height":683,"alt":"","srcSet":"../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-640x427.jpg 640w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-1280x853.jpg 1280w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-1536x1024.jpg 1536w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-2048x1365.jpg 2048w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-320x213.jpg 320w"},"large":{"src":"../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-1280x853.jpg","width":1280,"height":853,"alt":"","srcSet":"../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-1280x853.jpg 1280w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-640x427.jpg 640w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-1536x1024.jpg 1536w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-2048x1365.jpg 2048w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-320x213.jpg 320w"}},"short":"Interactive LED panels, projectors and screens for classrooms, boardrooms and event spaces.","intro":"Transform classrooms and workspaces with interactive LED screens, projectors and projection screens that make collaboration, teaching and presentations more engaging.","label":"Our services include","items":[["Consultation \u0026 selection","Expert guidance on the right display for your room, audience and budget."],["Professional installation","Proper mounting, optimal viewing setup and integration with your existing AV systems."],["Content assistance","Help creating engaging presentations, educational material and promotional content."],["Training \u0026 support","Hands-on user training, manuals and ongoing technical support."],["Maintenance \u0026 repairs","Regular servicing, upgrades and repairs for peak performance and longevity."]],"slug":"interactive-display-visual-solutions-interactive-led-projectors","url":"../our-services/interactive-display-visual-solutions-interactive-led-projectors/"},{"title":"CCTV \u0026 Security Solutions","tag":"Surveillance","icon":"camera","image":{"thumb":{"src":"../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-640x427.jpg","width":640,"height":427,"alt":"","srcSet":"../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-640x427.jpg 640w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-1280x853.jpg 1280w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-1536x1024.jpg 1536w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-2048x1365.jpg 2048w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-320x213.jpg 320w"},"card":{"src":"../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-1024x683.jpg","width":1024,"height":683,"alt":"","srcSet":"../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-640x427.jpg 640w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-1280x853.jpg 1280w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-1536x1024.jpg 1536w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-2048x1365.jpg 2048w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-320x213.jpg 320w"},"large":{"src":"../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-1280x853.jpg","width":1280,"height":853,"alt":"","srcSet":"../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-1280x853.jpg 1280w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-640x427.jpg 640w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-1536x1024.jpg 1536w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-2048x1365.jpg 2048w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-320x213.jpg 320w"}},"short":"Surveillance systems planned for your premises, installed cleanly and viewable from your phone.","intro":"Complete peace of mind with CCTV surveillance tailored to your space and security needs — from site survey to mobile viewing.","label":"Our CCTV services include","items":[["Site assessment \u0026 planning","Expert advice on camera placement for full coverage without blind spots."],["Professional installation","Cabling, DVR/NVR configuration and mobile viewing setup."],["Advanced features","Motion detection and secure footage storage."],["Support \u0026 repairs","Maintenance, firmware updates, footage backup and repairs."]],"slug":"cctv-cameras-security-solutions","url":"../our-services/cctv-cameras-security-solutions/"},{"title":"Communication Systems (EPABX)","tag":"EPABX \u0026 Intercom","icon":"phone","image":{"thumb":{"src":"../wp-content/uploads/2025/08/businessman-presenting-project-office-640x427.jpg","width":640,"height":427,"alt":"","srcSet":"../wp-content/uploads/2025/08/businessman-presenting-project-office-640x427.jpg 640w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-1280x853.jpg 1280w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-1536x1024.jpg 1536w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-2048x1365.jpg 2048w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-320x213.jpg 320w"},"card":{"src":"../wp-content/uploads/2025/08/businessman-presenting-project-office-1024x683.jpg","width":1024,"height":683,"alt":"","srcSet":"../wp-content/uploads/2025/08/businessman-presenting-project-office-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-640x427.jpg 640w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-1280x853.jpg 1280w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-1536x1024.jpg 1536w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-2048x1365.jpg 2048w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-320x213.jpg 320w"},"large":{"src":"../wp-content/uploads/2025/08/businessman-presenting-project-office-1280x853.jpg","width":1280,"height":853,"alt":"","srcSet":"../wp-content/uploads/2025/08/businessman-presenting-project-office-1280x853.jpg 1280w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-640x427.jpg 640w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-1536x1024.jpg 1536w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-2048x1365.jpg 2048w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-320x213.jpg 320w"}},"short":"EPABX, intercom, VoIP and SIP systems designed, programmed and maintained for your organisation.","intro":"Seamless internal and external communication with EPABX systems we design, install and maintain.","label":"Our EPABX solutions include","items":[["System design \u0026 setup","VoIP and SIP-based solutions through to traditional intercom systems."],["Configuration \u0026 management","Complete setup, line programming and extension management."],["Reliability \u0026 repairs","Maintenance, troubleshooting, software upgrades and power-backup integration."]],"slug":"communication-systems-epabx","url":"../our-services/communication-systems-epabx/"},{"title":"Power Protection","tag":"Stabilizers \u0026 UPS","icon":"bolt","image":{"thumb":{"src":"../wp-content/uploads/2025/08/power-protection.png","width":608,"height":401,"alt":"","srcSet":"../wp-content/uploads/2025/08/power-protection.png 608w, ../wp-content/uploads/2025/08/power-protection-320x211.png 320w"},"card":{"src":"../wp-content/uploads/2025/08/power-protection.png","width":608,"height":401,"alt":"","srcSet":"../wp-content/uploads/2025/08/power-protection.png 608w, ../wp-content/uploads/2025/08/power-protection-320x211.png 320w"},"large":{"src":"../wp-content/uploads/2025/08/power-protection.png","width":608,"height":401,"alt":"","srcSet":"../wp-content/uploads/2025/08/power-protection.png 608w, ../wp-content/uploads/2025/08/power-protection-320x211.png 320w"}},"short":"Correctly sized UPS and stabilizers that protect your equipment from fluctuations and outages.","intro":"Protect valuable IT and electronic equipment from voltage fluctuations and power failures with high-quality stabilizers and UPS systems.","label":"Our power solutions include","items":[["Load analysis \u0026 sizing","Expert consultation to choose the right capacity for your setup."],["Installation \u0026 testing","Professional setup, battery replacement and performance validation."],["Continuous protection","Emergency support, preventive maintenance and AMC plans for round-the-clock protection."]],"slug":"power-protection-stabilizers-ups","url":"../our-services/power-protection-stabilizers-ups/"},{"title":"Networking Products \u0026 Services","tag":"LAN, Wi-Fi \u0026 Security","icon":"network","image":{"thumb":{"src":"../wp-content/uploads/2025/10/08c6690c43f366867dda56a4f0b4b5ecc01efc07-640x960.jpg","width":640,"height":960,"alt":"","srcSet":"../wp-content/uploads/2025/10/08c6690c43f366867dda56a4f0b4b5ecc01efc07-640x960.jpg 640w, ../wp-content/uploads/2025/10/08c6690c43f366867dda56a4f0b4b5ecc01efc07-320x480.jpg 320w, ../wp-content/uploads/2025/10/08c6690c43f366867dda56a4f0b4b5ecc01efc07.jpg 960w"},"card":{"src":"../wp-content/uploads/2025/10/08c6690c43f366867dda56a4f0b4b5ecc01efc07.jpg","width":960,"height":1440,"alt":"","srcSet":"../wp-content/uploads/2025/10/08c6690c43f366867dda56a4f0b4b5ecc01efc07.jpg 960w, ../wp-content/uploads/2025/10/08c6690c43f366867dda56a4f0b4b5ecc01efc07-640x960.jpg 640w, ../wp-content/uploads/2025/10/08c6690c43f366867dda56a4f0b4b5ecc01efc07-320x480.jpg 320w"},"large":{"src":"../wp-content/uploads/2025/10/08c6690c43f366867dda56a4f0b4b5ecc01efc07.jpg","width":960,"height":1440,"alt":"","srcSet":"../wp-content/uploads/2025/10/08c6690c43f366867dda56a4f0b4b5ecc01efc07.jpg 960w, ../wp-content/uploads/2025/10/08c6690c43f366867dda56a4f0b4b5ecc01efc07-640x960.jpg 640w, ../wp-content/uploads/2025/10/08c6690c43f366867dda56a4f0b4b5ecc01efc07-320x480.jpg 320w"}},"short":"Routers, switches, firewalls, Wi-Fi and structured cabling — designed, configured and managed.","intro":"A robust, secure digital backbone for your operations — from network design to ongoing management.","label":"Our networking services include","items":[["Supply \u0026 configuration","Routers, switches, firewalls, wireless access points and structured cabling."],["Network setup","IP configuration, Wi-Fi optimisation and network security implementation."],["Management \u0026 support","Monitoring, firmware updates, troubleshooting and proactive issue resolution."],["Specialised services","Home networking, firewall management, LAN/WAN management and wired \u0026 wireless setup."]],"slug":"networking-products-services","url":"../our-services/networking-products-services/"},{"title":"Refurbished Products","tag":"Certified refurbished","icon":"recycle","image":{"thumb":{"src":"../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-640x427.jpg","width":640,"height":427,"alt":"","srcSet":"../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-640x427.jpg 640w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-1280x854.jpg 1280w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-1536x1025.jpg 1536w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-2048x1366.jpg 2048w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-320x213.jpg 320w"},"card":{"src":"../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-1024x683.jpg","width":1024,"height":683,"alt":"","srcSet":"../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-640x427.jpg 640w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-1280x854.jpg 1280w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-1536x1025.jpg 1536w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-2048x1366.jpg 2048w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-320x213.jpg 320w"},"large":{"src":"../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-1280x854.jpg","width":1280,"height":854,"alt":"","srcSet":"../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-1280x854.jpg 1280w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-640x427.jpg 640w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-1536x1025.jpg 1536w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-2048x1366.jpg 2048w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-320x213.jpg 320w"}},"short":"Certified refurbished laptops, desktops, monitors and accessories with warranty options.","intro":"Cost-effective IT hardware: certified refurbished laptops, desktops, monitors and accessories, quality-checked and ready to work.","label":"Our refurbished services include","items":[["Quality assurance","Rigorous quality checks on every product."],["Customisation","Installation, software licensing, performance tuning and custom configuration."],["Flexible options","Warranty options, trade-in and buyback programmes."],["Support \u0026 repairs","Ongoing support and repair services."]],"slug":"refurbished-products","url":"../our-services/refurbished-products/"}],"sectors":[{"label":"Schools \u0026 colleges","title":"Computer labs and smart classrooms that just work.","text":"From a single classroom to a whole campus — we supply, image and install lab machines and interactive displays, then keep them running term after term.","items":["Computer labs set up end to end","Interactive LED panels \u0026 projectors","Teacher training and ongoing support"],"image":{"src":"../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-1280x853.jpg","width":1280,"height":853,"alt":"","srcSet":"../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-1280x853.jpg 1280w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-640x427.jpg 640w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-1536x1024.jpg 1536w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-2048x1365.jpg 2048w, ../wp-content/uploads/2025/08/alex-litvin-MAYsdoYpGuk-unsplash-320x213.jpg 320w"},"key":"schools"},{"label":"Hospitals","title":"Dependable systems where downtime isn’t an option.","text":"Reliable desktops, networking, CCTV and power protection for hospitals and healthcare institutes — backed by a 24/7 helpline.","items":["CCTV coverage planned for every floor","UPS \u0026 stabilizers sized to the load","Guaranteed response times under AMC"],"image":{"src":"../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-1280x853.jpg","width":1280,"height":853,"alt":"","srcSet":"../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-1280x853.jpg 1280w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-640x427.jpg 640w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-1536x1024.jpg 1536w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-2048x1365.jpg 2048w, ../wp-content/uploads/2025/08/alan-j-hendry-KNt4zd8HPb0-unsplash-320x213.jpg 320w"},"key":"healthcare"},{"label":"Businesses","title":"Your whole office, handled by one IT partner.","text":"Laptops, networks, EPABX and security for offices of every size — on purchase, lease or bundled packages that fit your budget.","items":["Enterprise-scale fulfilment and deployment","Office networks, Wi-Fi and firewalls","Lifecycle management and buyback"],"image":{"src":"../wp-content/uploads/2025/08/businessman-presenting-project-office-1280x853.jpg","width":1280,"height":853,"alt":"","srcSet":"../wp-content/uploads/2025/08/businessman-presenting-project-office-1280x853.jpg 1280w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-640x427.jpg 640w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-1536x1024.jpg 1536w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-2048x1365.jpg 2048w, ../wp-content/uploads/2025/08/businessman-presenting-project-office-320x213.jpg 320w"},"key":"business"}],"clients":[{"name":"Don Bosco, Borivali","image":{"src":"../wp-content/uploads/2025/07/Don-Bosco-Borivali_upscayl_4x_realesrgan-x4plusb-640x640.png","width":640,"height":640,"alt":"","srcSet":"../wp-content/uploads/2025/07/Don-Bosco-Borivali_upscayl_4x_realesrgan-x4plusb-640x640.png 640w, ../wp-content/uploads/2025/07/Don-Bosco-Borivali_upscayl_4x_realesrgan-x4plusb-1280x1280.png 1280w, ../wp-content/uploads/2025/07/Don-Bosco-Borivali_upscayl_4x_realesrgan-x4plusb-160x160.png 160w, ../wp-content/uploads/2025/07/Don-Bosco-Borivali_upscayl_4x_realesrgan-x4plusb-1024x1024.png 1024w, ../wp-content/uploads/2025/07/Don-Bosco-Borivali_upscayl_4x_realesrgan-x4plusb-1536x1536.png 1536w, ../wp-content/uploads/2025/07/Don-Bosco-Borivali_upscayl_4x_realesrgan-x4plusb-320x320.png 320w, ../wp-content/uploads/2025/07/Don-Bosco-Borivali_upscayl_4x_realesrgan-x4plusb.png 2048w"}},{"name":"Bosco Boys Home, Borivali","image":{"src":"../wp-content/uploads/2025/07/Bosco-Boys-Home_black-640x640.png","width":640,"height":640,"alt":"","srcSet":"../wp-content/uploads/2025/07/Bosco-Boys-Home_black-640x640.png 640w, ../wp-content/uploads/2025/07/Bosco-Boys-Home_black-1280x1280.png 1280w, ../wp-content/uploads/2025/07/Bosco-Boys-Home_black-160x160.png 160w, ../wp-content/uploads/2025/07/Bosco-Boys-Home_black-1024x1024.png 1024w, ../wp-content/uploads/2025/07/Bosco-Boys-Home_black-1536x1536.png 1536w, ../wp-content/uploads/2025/07/Bosco-Boys-Home_black-320x320.png 320w, ../wp-content/uploads/2025/07/Bosco-Boys-Home_black.png 1600w"}},{"name":"Holy Family Institute of Nursing Education, Kurla","image":{"src":"../wp-content/uploads/2025/07/Holy-Family-Institute-of-Nursing-Education-Kurla-Sr.-Nives-Dsouza-b-640x640.png","width":640,"height":640,"alt":"","srcSet":"../wp-content/uploads/2025/07/Holy-Family-Institute-of-Nursing-Education-Kurla-Sr.-Nives-Dsouza-b-640x640.png 640w, ../wp-content/uploads/2025/07/Holy-Family-Institute-of-Nursing-Education-Kurla-Sr.-Nives-Dsouza-b-160x160.png 160w, ../wp-content/uploads/2025/07/Holy-Family-Institute-of-Nursing-Education-Kurla-Sr.-Nives-Dsouza-b-1024x1024.png 1024w, ../wp-content/uploads/2025/07/Holy-Family-Institute-of-Nursing-Education-Kurla-Sr.-Nives-Dsouza-b-320x320.png 320w, ../wp-content/uploads/2025/07/Holy-Family-Institute-of-Nursing-Education-Kurla-Sr.-Nives-Dsouza-b.png 1192w"}},{"name":"Mittal Builders","image":{"src":"../wp-content/uploads/2025/07/mittal-logo_b-640x427.png","width":640,"height":427,"alt":"","srcSet":"../wp-content/uploads/2025/07/mittal-logo_b-640x427.png 640w, ../wp-content/uploads/2025/07/mittal-logo_b-1280x853.png 1280w, ../wp-content/uploads/2025/07/mittal-logo_b-1024x683.png 1024w, ../wp-content/uploads/2025/07/mittal-logo_b-1536x1024.png 1536w, ../wp-content/uploads/2025/07/mittal-logo_b-2048x1365.png 2048w, ../wp-content/uploads/2025/07/mittal-logo_b-320x213.png 320w"}},{"name":"St. Dominic Savio School, Andheri","image":{"src":"../wp-content/uploads/2025/07/St.-Dominic-Savio-School-Andheri-–-Fr.-Brian_.png","width":499,"height":454,"alt":"","srcSet":"../wp-content/uploads/2025/07/St.-Dominic-Savio-School-Andheri-–-Fr.-Brian_.png 499w, ../wp-content/uploads/2025/07/St.-Dominic-Savio-School-Andheri-–-Fr.-Brian_-320x291.png 320w"}},{"name":"St. Joseph’s School, Wadala","image":{"src":"../wp-content/uploads/2025/07/St.-Josephs-School-Wadala-640x640.png","width":640,"height":640,"alt":"","srcSet":"../wp-content/uploads/2025/07/St.-Josephs-School-Wadala-640x640.png 640w, ../wp-content/uploads/2025/07/St.-Josephs-School-Wadala-1280x1280.png 1280w, ../wp-content/uploads/2025/07/St.-Josephs-School-Wadala-160x160.png 160w, ../wp-content/uploads/2025/07/St.-Josephs-School-Wadala-1024x1024.png 1024w, ../wp-content/uploads/2025/07/St.-Josephs-School-Wadala-1536x1536.png 1536w, ../wp-content/uploads/2025/07/St.-Josephs-School-Wadala-2048x2048.png 2048w, ../wp-content/uploads/2025/07/St.-Josephs-School-Wadala-320x320.png 320w"}},{"name":"Yadav Hospital, Nallasopara","image":{"src":"../wp-content/uploads/2025/08/Yadav-Hospital-Nallasopara-1-640x640.png","width":640,"height":640,"alt":"","srcSet":"../wp-content/uploads/2025/08/Yadav-Hospital-Nallasopara-1-640x640.png 640w, ../wp-content/uploads/2025/08/Yadav-Hospital-Nallasopara-1-160x160.png 160w, ../wp-content/uploads/2025/08/Yadav-Hospital-Nallasopara-1-1024x1024.png 1024w, ../wp-content/uploads/2025/08/Yadav-Hospital-Nallasopara-1-320x320.png 320w, ../wp-content/uploads/2025/08/Yadav-Hospital-Nallasopara-1.png 1094w"}}],"reasons":[["award","Over 30 years of expertise","Decades of industry knowledge and a proven track record in end-user computing and IT solutions."],["grid","One partner, every service","Computers, laptops, CCTV, projectors, interactive LEDs, networking, AMC and repairs — under one roof."],["map","Pan-India reach","More than 5,000 devices supplied and deployed nationwide."],["headset","24/7 dedicated support","A round-the-clock helpline and experienced technical team that keeps downtime to a minimum."],["badge","Certified engineers","Pre-sales and deployment teams of qualified engineers, trained by leading vendors."],["shield","Quality \u0026 reliability","Partnerships with Apple, Dell, HP, ASUS and Lenovo mean you get genuine, dependable equipment."],["sliders","Customised solutions","Tailor-made configurations and procurement models — purchase, leasing or bundled packages."],["heart","Gold-standard service","Proactive monitoring, prompt resolution and personal attention — aiming for 100% satisfaction."]],"amc":{"commitments":[["shield","360° coverage","Preventive and comprehensive plans for computers, laptops, CCTV, projectors and interactive LEDs."],["clock","Guaranteed response times","On-call support, remote assistance and prompt on-site visits."],["check","Proactive maintenance","Scheduled preventive maintenance, performance audits and regular health checks."],["wrench","Troubleshooting \u0026 repairs","Hardware fixes, software and firmware updates, and spare-part replacement."],["badge","Expert team","Certified engineers with over 30 years of experience in end-user computing."],["map","Nationwide reach","IT and networking AMC services across India with trained engineering staff."]],"benefits":[["Time \u0026 cost savings","One decision that saves valuable time, at predictable, cost-effective rates."],["Peace of mind","No more firefighting — your systems stay up and running."],["Dedicated support","A committed team focused on 100% customer satisfaction."]]},"testimonials":[["We have been associated with Jindal Agencies for 30 years and have upgraded our entire computer lab and smart classrooms with them. From consultation to installation, the team was professional, fast and incredibly knowledgeable. The interactive displays have transformed our teaching.","Fr. Flovi D’Souza","Principal, Don Bosco High School, Matunga, Mumbai"],["Jindal Agencies has been our IT partner for over 15 years. Their AMC support is proactive, their response time is unmatched, and their pricing is always fair. We’ve never had to worry about downtime.","Mr. Suhil Sawant","Stratygy Inc."],["Jindal Agencies helped us upgrade our entire IT infrastructure with zero downtime. Their support is top-notch!","Fr. Crispino D’Souza","Principal, Don Bosco High School, Pune"],["Most reliable, fast and honest — exactly what you want in an IT partner.","Fr. Bonnie Borges","St. Joseph’s, Wadala"],["I bought a refurbished workstation and it runs like new. The team helped me choose the right specs for my design work and optimised the system before delivery. Great value and great service!","Bespoke","Refurbished workstation customer"]],"faqs":[["Which brands do you supply?","We are partners of Apple, Dell, HP, ASUS and Lenovo, and supply computers, laptops, workstations, notebooks and tablet PCs from them — along with displays, CCTV, networking and power equipment."],["Do you work outside Mumbai?","Yes. We are based in Mumbai and deliver Pan-India — over 5,000 devices supplied and deployed nationwide, with AMC and networking support across India."],["Can we lease instead of buying outright?","Yes. We offer outright purchase, leasing and bundled IT packages, so you can choose the model that suits your budget."],["What does an AMC cover?","Our preventive and comprehensive plans cover computers, laptops, CCTV, projectors and interactive LEDs — with scheduled maintenance, health checks, troubleshooting, updates, spare-part replacement and on-site support."],["Do you sell refurbished hardware?","Yes — certified refurbished laptops, desktops, monitors and accessories, each quality-checked, with warranty options plus trade-in and buyback programmes."],["Will you take back our old systems?","We offer buyback options for older systems as part of our lifecycle management, which makes upgrading simpler and more affordable."],["What if something breaks outside office hours?","Our office is open 10:00 AM – 6:00 PM, and our 24/7 helpline on +91 98210 12221 is there for urgent support."]],"brands":["Apple","Dell","HP","Lenovo","ASUS"],"media":{"logo":{"src":"../wp-content/uploads/2025/08/IMG_4420-e1755111550960.png","width":293,"height":134,"alt":""},"hero":{"src":"../wp-content/uploads/2025/08/image-scaled.jpg","width":2560,"height":1707,"alt":"","srcSet":"../wp-content/uploads/2025/08/image-scaled.jpg 2560w, ../wp-content/uploads/2025/08/image-640x427.jpg 640w, ../wp-content/uploads/2025/08/image-1280x853.jpg 1280w, ../wp-content/uploads/2025/08/image-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/image-1536x1024.jpg 1536w, ../wp-content/uploads/2025/08/image-2048x1365.jpg 2048w, ../wp-content/uploads/2025/08/image-320x213.jpg 320w"},"about":{"src":"../wp-content/uploads/2025/08/cytonn-photography-n95VMLxqM2I-unsplash-scaled.jpg","width":2560,"height":1709,"alt":"","srcSet":"../wp-content/uploads/2025/08/cytonn-photography-n95VMLxqM2I-unsplash-scaled.jpg 2560w, ../wp-content/uploads/2025/08/cytonn-photography-n95VMLxqM2I-unsplash-640x427.jpg 640w, ../wp-content/uploads/2025/08/cytonn-photography-n95VMLxqM2I-unsplash-1280x854.jpg 1280w, ../wp-content/uploads/2025/08/cytonn-photography-n95VMLxqM2I-unsplash-1024x684.jpg 1024w, ../wp-content/uploads/2025/08/cytonn-photography-n95VMLxqM2I-unsplash-1536x1025.jpg 1536w, ../wp-content/uploads/2025/08/cytonn-photography-n95VMLxqM2I-unsplash-2048x1367.jpg 2048w, ../wp-content/uploads/2025/08/cytonn-photography-n95VMLxqM2I-unsplash-320x214.jpg 320w"},"workspace":{"src":"../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-1280x854.jpg","width":1280,"height":854,"alt":"","srcSet":"../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-1280x854.jpg 1280w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-640x427.jpg 640w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-1024x683.jpg 1024w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-1536x1025.jpg 1536w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-2048x1366.jpg 2048w, ../wp-content/uploads/2025/08/thisisengineering-uyfohHiTxho-unsplash-320x213.jpg 320w"}},"urls":{"home":"../","services":"../our-services/","amc":"../amc-support/","about":"../about-us/","why":"../why-choose-jindal-agencies/","clients":"../about-us/clients-testimonials/","contact":"../contact/","theme":"../wp-content/themes/jindal"},"form":{"action":"","nonce":"","status":""},"year":"2026","page":{"title":"","crumbs":[],"html":"","posts":[],"pagination":""}};</script>
 
 		
 			
@@ -389,7 +106,11 @@
 
 
 
-<script data-wp-strategy="defer" defer id="jindal-js" src="../wp-content/themes/jindal/assets/js/main.js?v=1796988277408"></script>
+<script id="react-js" src="../wp-includes/js/dist/vendor/react.min.js?ver=18.3.1.1"></script>
+<script id="react-dom-js" src="../wp-includes/js/dist/vendor/react-dom.min.js?ver=18.3.1.1"></script>
+<script id="wp-escape-html-js" src="../wp-includes/js/dist/escape-html.min.js?ver=87ebe53e97bba59805a5"></script>
+<script id="wp-element-js" src="../wp-includes/js/dist/element.min.js?ver=4a4370b2b349066fd440"></script>
+<script id="jindal-js" src="../wp-content/themes/jindal/assets/build/app.js?v=1797231311148"></script>
 
 
 <a class="wa-float" href="https://wa.me/919821012221" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
@@ -409,4 +130,4 @@ document.addEventListener('submit', function (e) {
 </html>
 
 
-<!-- Page supported by LiteSpeed Cache 7.9.4 on 2026-12-11 11:24:37 -->
+<!-- Page supported by LiteSpeed Cache 7.9.4 on 2026-12-14 06:55:11 -->

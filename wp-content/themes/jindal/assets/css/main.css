@@ -767,3 +767,10 @@ html.has-smooth { scroll-behavior: auto; }
 .service-row__tag { display: flex; gap: 1rem; margin: 0 0 1.25rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); color: var(--fg-3); font-size: .9rem; }
 .service-row__tag span { color: var(--brand); font-variant-numeric: tabular-nums; }
 
+
+/* Phones: keep the WhatsApp button clear of the hero wordmark */
+@media (max-width: 760px) { .hero__inner { padding-bottom: 6.5rem; } }
+
+/* WhatsApp button rises above the big "Jindal Agencies" wordmarks */
+.chaty { transition: transform .45s var(--ease); }
+.wa-raised .chaty { transform: translateY(-150px); }
