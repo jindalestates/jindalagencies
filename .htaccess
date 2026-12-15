@@ -1,0 +1,12 @@
+# Block downloads of development files in the theme folder (Apache).
+# The theme needs only PHP, CSS, JS and images to be served.
+<FilesMatch "(^\.|\.(json|md|lock|jsx|log|sh|map)$)">
+	<IfModule mod_authz_core.c>
+		Require all denied
+	</IfModule>
+	<IfModule !mod_authz_core.c>
+		Order allow,deny
+		Deny from all
+	</IfModule>
+</FilesMatch>
+RedirectMatch 404 /(src|node_modules)(/|$)

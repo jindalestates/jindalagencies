@@ -1,4 +1,4 @@
-import { data, contact, services } from './data';
+import { data, contact, services, urls } from './data';
 import { Icon, Arrow, Roll } from './ui';
 
 const messages = {
@@ -10,14 +10,22 @@ const messages = {
 /* Posts to admin-post.php; inc/enquiry.php saves and emails the enquiry. */
 export function EnquiryForm( { selected = '', compact = false } ) {
 	const notice = messages[ data.form.status ];
+	/* One click, one enquiry: the button stays off while the page posts. */
+	/* Re-enabled after a few seconds in case the visitor comes back with the Back button. */
+	const lock = ( e ) => {
+		const btn = e.currentTarget.querySelector( '[type="submit"]' );
+		if ( btn ) {
+			btn.disabled = true;
+			setTimeout( () => { btn.disabled = false; }, 6000 );
+		}
+	};
 	const options = [ ...services.map( ( s ) => s.title ), 'AMC & Support', 'Something else' ];
 	return (
-		<form className={ compact ? 'form form--compact' : 'form' } id="enquiry" method="post" action={ data.form.action }>
+		<form className={ compact ? 'form form--compact' : 'form' } id="enquiry" method="post" action={ data.form.action } onSubmit={ lock }>
 			{ notice && (
 				<div className={ 'notice ' + notice[ 0 ] } role={ notice[ 1 ] }>{ 'sent' === data.form.status && <Icon name="check" /> } { notice[ 2 ] }</div>
 			) }
 			<input type="hidden" name="action" value="jindal_enquiry" />
-			<input type="hidden" name="jindal_nonce" value={ data.form.nonce } />
 			<input type="hidden" name="_wp_http_referer" value={ window.location.pathname + window.location.search } />
 			<div className="hp" aria-hidden="true"><label>Website <input type="text" name="company_website" tabIndex="-1" autoComplete="off" /></label></div>
 			<div className="form__grid">
@@ -36,7 +44,7 @@ export function EnquiryForm( { selected = '', compact = false } ) {
 				) }
 			</div>
 			<button className="btn btn--primary btn--block" type="submit"><Roll text="Request a call back" /> <Arrow /></button>
-			<p className="form__note">Prefer to talk? Call { contact.phone }. Your details are only used to respond to this enquiry.</p>
+			<p className="form__note">Prefer to talk? Call { contact.phone }. Your details are only used to respond to this enquiry — see our <a href={ urls.privacy }>Privacy Policy</a>.</p>
 		</form>
 	);
 }

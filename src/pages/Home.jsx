@@ -132,7 +132,7 @@ function ServiceShowcase() {
 			item.classList.toggle( 'is-active', away < 0.5 );
 		} );
 	} );
-	/* Magnetic scrolling: one service per screen. */
+	/* Reel-style paging: one wheel push, swipe or key press moves exactly one service. */
 	useEffect( () => {
 		if ( ! motion ) { return undefined; }
 		const last = services.length - 1;
@@ -142,47 +142,33 @@ function ServiceShowcase() {
 			const room = el.offsetHeight - el.firstElementChild.offsetHeight;
 			return { top, room, step: room / last };
 		};
-		let raf = 0;
+		const here = () => ( smooth.on ? smooth.target() : window.pageYOffset );
 		const jump = ( y ) => window.scrollTo( { top: y, behavior: 'instant' } );
+		let raf = 0;
+		let landed = 0;
 		const stop = () => { cancelAnimationFrame( raf ); raf = 0; };
-		/* One eased glide from where the page is to the next service. */
-		const glide = ( y ) => {
+		/* One quick eased glide that starts at full speed, like a reel snapping into place. */
+		const glide = ( y, ms ) => {
 			stop();
 			if ( smooth.on ) { smooth.to( window.pageYOffset, true ); }
 			const from = window.pageYOffset;
 			let start = null;
 			const frame = ( now ) => {
 				if ( null === start ) { start = now; }
-				const t = clamp( ( now - start ) / 850, 0, 1 );
-				const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow( -2 * t + 2, 3 ) / 2;
-				jump( from + ( y - from ) * eased );
-				raf = t < 1 ? requestAnimationFrame( frame ) : 0;
+				const t = clamp( ( now - start ) / ( ms || 600 ), 0, 1 );
+				jump( from + ( y - from ) * ( 1 - Math.pow( 1 - t, 3 ) ) );
+				if ( t < 1 ) { raf = requestAnimationFrame( frame ); } else { raf = 0; landed = performance.now(); }
 			};
 			raf = requestAnimationFrame( frame );
 		};
-		let wheelAt = 0;
-		let size = 0;
-		/* Wheel and trackpad: one gesture moves one service. Everything until the wheel goes quiet,
-		   including trackpad momentum, is swallowed; a clearly harder second push counts as new. */
-		const page = ( delta ) => {
-			const now = performance.now();
-			const amount = Math.abs( delta );
-			const same = now - wheelAt < 220 && ! ( amount > 40 && amount > size * 2.5 );
-			if ( raf ) {
-				wheelAt = now;
-				size = amount;
-				return true;
-			}
+		/* Move one service up or down from where the page is now. False when the page should scroll normally. */
+		const move = ( down ) => {
 			const { top, room, step } = measure();
-			const y = smooth.on ? smooth.target() : window.pageYOffset;
+			const y = here();
 			const end = top + room;
-			const down = delta > 0;
 			const inside = y > top - 2 && y < end + 2;
-			const entering = down ? y < top - 2 && y + delta >= top : y > end + 2 && y + delta <= end;
+			const entering = down ? y < top - 2 && y + innerHeight * 0.4 >= top : y > end + 2 && y - innerHeight * 0.4 <= end;
 			if ( ! inside && ! entering ) { return false; }
-			wheelAt = now;
-			size = amount;
-			if ( same ) { return true; }
 			let to;
 			if ( entering ) {
 				to = down ? 0 : last;
@@ -194,40 +180,106 @@ function ServiceShowcase() {
 			glide( top + to * step );
 			return true;
 		};
-		/* Touch, keyboard and scrollbar: settle on the next service once scrolling stops. */
+		/* Wheel and trackpad. Trackpad momentum (rapid, fading events) is swallowed; a mouse notch is its own step. */
+		let wheelAt = 0;
+		let size = 0;
+		const page = ( delta ) => {
+			const now = performance.now();
+			const amount = Math.abs( delta );
+			const swallow = raf || ( now - wheelAt < 120 && amount <= size * 2.5 ) || now - landed < 100;
+			wheelAt = now;
+			size = amount;
+			if ( raf ) { return true; }
+			if ( swallow ) {
+				const { top, room } = measure();
+				const y = here();
+				return y > top - 2 && y < top + room + 2;
+			}
+			return move( delta > 0 );
+		};
+		/* Touch: the service follows the finger; letting go snaps to the next one on a flick or a short drag. */
+		let drag = null;
+		const touchStart = ( e ) => {
+			drag = null;
+			if ( 1 !== e.touches.length ) { return; }
+			const { top, room } = measure();
+			const y = window.pageYOffset;
+			if ( y < top - 2 || y > top + room + 2 ) { return; }
+			stop();
+			drag = { x: e.touches[ 0 ].clientX, y: e.touches[ 0 ].clientY, at: performance.now(), base: y, dy: 0, mode: '' };
+		};
+		const touchMove = ( e ) => {
+			if ( ! drag ) { return; }
+			const dy = e.touches[ 0 ].clientY - drag.y;
+			const dx = e.touches[ 0 ].clientX - drag.x;
+			const { top, room, step } = measure();
+			if ( ! drag.mode ) {
+				if ( Math.abs( dy ) < 6 && Math.abs( dx ) < 6 ) { return; }
+				const at = ( drag.base - top ) / step;
+				const leaving = ( dy < 0 && at >= last - 0.01 ) || ( dy > 0 && at <= 0.01 );
+				drag.mode = Math.abs( dx ) > Math.abs( dy ) || leaving ? 'free' : 'reel';
+			}
+			if ( 'reel' !== drag.mode ) { return; }
+			if ( e.cancelable ) { e.preventDefault(); }
+			drag.dy = dy;
+			jump( clamp( drag.base - dy * step / ( window.innerHeight * 0.7 ), top, top + room ) );
+		};
+		const touchEnd = () => {
+			const d = drag;
+			drag = null;
+			if ( ! d || 'reel' !== d.mode ) { return; }
+			const { top, step } = measure();
+			const from = Math.round( ( d.base - top ) / step );
+			const flick = Math.abs( d.dy ) / Math.max( performance.now() - d.at, 1 ) > 0.3 || Math.abs( d.dy ) > window.innerHeight * 0.12;
+			const to = clamp( flick ? from + ( d.dy < 0 ? 1 : -1 ) : from, 0, last );
+			glide( top + to * step, 450 );
+		};
+		/* Keyboard: arrows, page keys and space page through the services too. */
+		const keys = ( e ) => {
+			if ( e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || ( e.target.closest && e.target.closest( 'input, textarea, select, [contenteditable]' ) ) ) { return; }
+			const down = ( 'ArrowDown' === e.key || 'PageDown' === e.key || ( ' ' === e.key && ! e.shiftKey ) );
+			const up = ( 'ArrowUp' === e.key || 'PageUp' === e.key || ( ' ' === e.key && e.shiftKey ) );
+			if ( ! down && ! up ) { return; }
+			const { top, room } = measure();
+			const y = here();
+			if ( y < top - 2 || y > top + room + 2 ) { return; }
+			if ( raf || performance.now() - landed < 100 || move( down ) ) { e.preventDefault(); }
+		};
+		/* Scrollbar drag and anything else that leaves the page between services: settle on the nearest one. */
 		let timer = 0;
-		let touching = false;
 		let prev = window.pageYOffset;
 		let dir = 1;
 		const settle = () => {
-			if ( touching || raf ) { return; }
+			if ( drag || raf ) { return; }
 			const { top, step } = measure();
 			const at = ( window.pageYOffset - top ) / step;
 			if ( at <= -0.4 || at >= last + 0.4 || ( at < 0 && dir < 0 ) || ( at > last && dir > 0 ) ) { return; }
-			const to = clamp( dir > 0 ? Math.ceil( at - 0.05 ) : Math.floor( at + 0.05 ), 0, last );
-			if ( Math.abs( to - at ) * step > 2 ) { glide( top + to * step ); }
+			const to = clamp( Math.round( at ), 0, last );
+			if ( Math.abs( to - at ) * step > 2 ) { glide( top + to * step, 400 ); }
 		};
-		const wait = () => { clearTimeout( timer ); timer = setTimeout( settle, 140 ); };
 		const onScroll = () => {
 			const y = window.pageYOffset;
 			if ( y !== prev ) { dir = y > prev ? 1 : -1; prev = y; }
-			wait();
+			clearTimeout( timer );
+			timer = setTimeout( settle, 160 );
 		};
-		const down = () => { touching = true; stop(); clearTimeout( timer ); };
-		const up = () => { touching = false; wait(); };
 		pager.current = page;
 		window.addEventListener( 'scroll', onScroll, { passive: true } );
-		window.addEventListener( 'touchstart', down, { passive: true } );
-		window.addEventListener( 'touchend', up, { passive: true } );
-		window.addEventListener( 'touchcancel', up, { passive: true } );
+		window.addEventListener( 'touchstart', touchStart, { passive: true } );
+		window.addEventListener( 'touchmove', touchMove, { passive: false } );
+		window.addEventListener( 'touchend', touchEnd, { passive: true } );
+		window.addEventListener( 'touchcancel', touchEnd, { passive: true } );
+		window.addEventListener( 'keydown', keys );
 		return () => {
 			pager.current = null;
 			stop();
 			clearTimeout( timer );
 			window.removeEventListener( 'scroll', onScroll );
-			window.removeEventListener( 'touchstart', down );
-			window.removeEventListener( 'touchend', up );
-			window.removeEventListener( 'touchcancel', up );
+			window.removeEventListener( 'touchstart', touchStart );
+			window.removeEventListener( 'touchmove', touchMove );
+			window.removeEventListener( 'touchend', touchEnd );
+			window.removeEventListener( 'touchcancel', touchEnd );
+			window.removeEventListener( 'keydown', keys );
 		};
 	}, [] );
 	/* Keyboard users: bring the focused service to the centre. */
@@ -425,7 +477,7 @@ function Testimonials() {
 		return () => clearTimeout( timer );
 	}, [ index, paused ] );
 	return (
-		<section className="section section--tint">
+		<section className="section section--tint section--quotes">
 			<div className="container">
 				<div className="section-head"><div><Fade as="h2" className="section-title">What Our Clients Say</Fade></div></div>
 				<div className="quote-slider" onMouseEnter={ () => setPaused( true ) } onMouseLeave={ () => setPaused( false ) } onFocus={ () => setPaused( true ) } onBlur={ () => setPaused( false ) }>

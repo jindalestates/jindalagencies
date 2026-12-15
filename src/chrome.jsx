@@ -125,6 +125,7 @@ export function Footer() {
 					<div className="site-footer__legal">
 						<a className="brand" href={ urls.home }><Img image={ data.media.logo } className="brand__logo" alt="Jindal Agencies" /></a>
 						<span>© { data.year } Jindal Agencies. Official partner for { data.brands.join( ', ' ) }.</span>
+						<span className="site-footer__policies"><a href={ urls.privacy }>Privacy Policy</a><a href={ urls.disclaimer }>Disclaimer</a></span>
 					</div>
 					<div className="social">
 						<a href={ instagram } target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a>

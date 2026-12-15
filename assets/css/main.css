@@ -775,3 +775,18 @@ html.has-smooth { scroll-behavior: auto; }
 /* WhatsApp button rises above the big "Jindal Agencies" wordmarks */
 .chaty { transition: transform .45s var(--ease); }
 .wa-raised .chaty { transform: translateY(-150px); }
+
+/* Testimonials: compact enough that a quote and its arrows share one screen. */
+.section--quotes { padding-block: clamp(2.25rem, 5vw, 4rem); }
+.section--quotes .section-head { margin-bottom: clamp(1.25rem, 3vw, 2.25rem); }
+.section--quotes .section-title { font-size: clamp(1.8rem, 4vw, 3rem); }
+.section--quotes .slide blockquote { max-width: 40ch; margin-bottom: 1rem; font-size: clamp(1.15rem, 1.2rem + 1vw, 2.1rem); line-height: 1.18; }
+.section--quotes .slide figcaption strong { font-size: .95rem; }
+.section--quotes .slide figcaption span { font-size: .85rem; }
+.section--quotes .slider-nav { margin-top: 1.25rem; }
+.section--quotes .slide:not(.is-active) { transition-duration: .25s; }
+
+/* Footer: legal links */
+.site-footer__policies { display: inline-flex; gap: 1.1rem; }
+.site-footer__policies a { color: var(--fg-3); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer__policies a:hover { color: var(--fg); }

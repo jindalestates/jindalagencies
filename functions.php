@@ -7,11 +7,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'JINDAL_VERSION', '1.0.0' );
+define( 'JINDAL_VERSION', '1.1.0' );
 
 require_once __DIR__ . '/inc/data.php';
 require_once __DIR__ . '/inc/app.php';
 require_once __DIR__ . '/inc/enquiry.php';
+require_once __DIR__ . '/inc/security.php';
+require_once __DIR__ . '/inc/legal.php';
 
 add_action(
 	'after_setup_theme',
