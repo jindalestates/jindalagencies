@@ -9,6 +9,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** A media-library image as React props, or null if it is missing. */
+if ( ! function_exists( 'jindal_image' ) ) {
 function jindal_image( $id, $size = 'large' ) {
 	/* A string is a file bundled in the theme, e.g. 'assets/img/x.jpg' (no media library entry needed). */
 	if ( is_string( $id ) && '' !== $id ) {
@@ -43,8 +44,10 @@ function jindal_image( $id, $size = 'large' ) {
 	}
 	return $image;
 }
+}
 
 /** Which React view renders this request. */
+if ( ! function_exists( 'jindal_view' ) ) {
 function jindal_view() {
 	if ( is_front_page() ) {
 		return 'home';
@@ -69,8 +72,10 @@ function jindal_view() {
 	}
 	return is_singular() ? 'generic' : 'archive';
 }
+}
 
 /** Title, content and posts for pages the theme does not design itself. */
+if ( ! function_exists( 'jindal_page_data' ) ) {
 function jindal_page_data( $view ) {
 	$page = array( 'title' => '', 'crumbs' => array(), 'html' => '', 'posts' => array(), 'pagination' => '' );
 	if ( 'generic' === $view ) {
@@ -106,7 +111,9 @@ function jindal_page_data( $view ) {
 	}
 	return $page;
 }
+}
 
+if ( ! function_exists( 'jindal_app_data' ) ) {
 function jindal_app_data() {
 	$view     = jindal_view();
 	$services = array();
@@ -172,4 +179,5 @@ function jindal_app_data() {
 		'year'         => gmdate( 'Y' ),
 		'page'         => jindal_page_data( $view ),
 	);
+}
 }

@@ -13,9 +13,12 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Bump when new default pages are added, so existing sites pick them up. */
-const JINDAL_LEGAL_VERSION = 2;
+if ( ! defined( 'JINDAL_LEGAL_VERSION' ) ) {
+	define( 'JINDAL_LEGAL_VERSION', 2 );
+}
 
 /** Slug => [ title, content ]. Company details come from inc/data.php. */
+if ( ! function_exists( 'jindal_legal_pages' ) ) {
 function jindal_legal_pages() {
 	$c       = jindal_contact();
 	$email   = esc_html( $c['email'] );
@@ -123,8 +126,10 @@ HTML;
 		'disclaimer'     => array( 'Disclaimer', $disclaimer ),
 	);
 }
+}
 
 /** Create any missing legal page (or fill in WordPress's unpublished default template); published pages are never touched. */
+if ( ! function_exists( 'jindal_ensure_legal_pages' ) ) {
 function jindal_ensure_legal_pages() {
 	if ( (int) get_option( 'jindal_legal_version' ) >= JINDAL_LEGAL_VERSION ) {
 		return;
@@ -165,6 +170,7 @@ function jindal_ensure_legal_pages() {
 		}
 	}
 	update_option( 'jindal_legal_version', JINDAL_LEGAL_VERSION );
+}
 }
 add_action( 'after_switch_theme', 'jindal_ensure_legal_pages' );
 add_action(

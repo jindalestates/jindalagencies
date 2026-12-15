@@ -16,6 +16,7 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'after_setup_theme', 'jindal_harden', 1 );
 
+if ( ! function_exists( 'jindal_harden' ) ) {
 function jindal_harden() {
 	if ( ! apply_filters( 'jindal_harden', true ) ) {
 		return;
@@ -146,4 +147,5 @@ function jindal_harden() {
 	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 	remove_action( 'wp_print_styles', 'print_emoji_styles' );
 	add_filter( 'emoji_svg_url', '__return_false' );
+}
 }

@@ -7,13 +7,54 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'JINDAL_VERSION', '1.1.0' );
+if ( ! defined( 'JINDAL_VERSION' ) ) {
+	define( 'JINDAL_VERSION', '1.1.1' );
+}
 
-require_once __DIR__ . '/inc/data.php';
-require_once __DIR__ . '/inc/app.php';
-require_once __DIR__ . '/inc/enquiry.php';
-require_once __DIR__ . '/inc/security.php';
-require_once __DIR__ . '/inc/legal.php';
+/**
+ * Safe loader. If one of the theme's files is missing or throws an error, the
+ * problem is recorded and shown to administrators as a notice in wp-admin
+ * instead of taking the whole site down.
+ */
+$GLOBALS['jindal_boot_errors'] = array();
+if ( ! function_exists( 'jindal_load' ) ) {
+	function jindal_load( $name ) {
+		$path = __DIR__ . '/inc/' . $name . '.php';
+		if ( ! is_readable( $path ) ) {
+			$GLOBALS['jindal_boot_errors'][] = 'inc/' . $name . '.php is missing: the theme upload is incomplete.';
+			return false;
+		}
+		try {
+			require_once $path;
+			return true;
+		} catch ( \Throwable $e ) {
+			$GLOBALS['jindal_boot_errors'][] = 'inc/' . $name . '.php: ' . $e->getMessage() . ' (line ' . $e->getLine() . ')';
+			error_log( 'Jindal theme: ' . end( $GLOBALS['jindal_boot_errors'] ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+			return false;
+		}
+	}
+}
+
+/* Core files render the site; the other two are optional extras. */
+$jindal_core_ok = jindal_load( 'data' ) && jindal_load( 'app' );
+jindal_load( 'enquiry' );
+jindal_load( 'security' );
+jindal_load( 'legal' );
+
+add_action(
+	'admin_notices',
+	function () {
+		if ( empty( $GLOBALS['jindal_boot_errors'] ) || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		echo '<div class="notice notice-error"><p><strong>Jindal Agencies theme problem:</strong><br>' . esc_html( implode( ' | ', $GLOBALS['jindal_boot_errors'] ) ) . '</p></div>';
+	}
+);
+
+/* Without the core files nothing below can work; stop here (index.php shows a plain page). */
+if ( ! $jindal_core_ok ) {
+	return;
+}
 
 add_action(
 	'after_setup_theme',
@@ -75,6 +116,7 @@ add_action(
  * Clean meta description. The old pages store page-builder shortcodes in
  * post_content, which SEO plugins otherwise turn into "[bt_section …]" snippets.
  */
+if ( ! function_exists( 'jindal_meta_description' ) ) {
 function jindal_meta_description() {
 	$default = 'Jindal Agencies — Mumbai-based IT partner for 30+ years. Laptops, desktops, CCTV, interactive displays, networking, EPABX, UPS and AMC support across India.';
 	if ( is_front_page() ) {
@@ -108,6 +150,7 @@ function jindal_meta_description() {
 	}
 	return $default;
 }
+}
 
 add_filter( 'aioseo_description', 'jindal_meta_description', 99 );
 add_filter(
@@ -139,10 +182,13 @@ add_action(
 );
 
 /** Page path => template slug for pages this theme designs itself. */
+if ( ! function_exists( 'jindal_designed_slugs' ) ) {
 function jindal_designed_slugs() {
 	return array( 'about-us', 'why-choose-jindal-agencies', 'our-services', 'amc-support', 'clients-testimonials', 'contact' );
 }
+}
 
+if ( ! function_exists( 'jindal_is_designed_page' ) ) {
 function jindal_is_designed_page() {
 	if ( is_front_page() ) {
 		return true;
@@ -153,8 +199,10 @@ function jindal_is_designed_page() {
 	}
 	return false;
 }
+}
 
 /** Service data for the current page, if it is a service page. */
+if ( ! function_exists( 'jindal_current_service' ) ) {
 function jindal_current_service() {
 	if ( ! is_page() ) {
 		return null;
@@ -163,8 +211,10 @@ function jindal_current_service() {
 	$all  = jindal_services();
 	return isset( $all[ $slug ] ) ? array_merge( $all[ $slug ], array( 'slug' => $slug ) ) : null;
 }
+}
 
 /** URL of a page by path, falling back to home. */
+if ( ! function_exists( 'jindal_url' ) ) {
 function jindal_url( $path ) {
 	if ( '' === $path || '/' === $path ) {
 		return home_url( '/' );
@@ -172,12 +222,16 @@ function jindal_url( $path ) {
 	$page = get_page_by_path( $path );
 	return $page ? get_permalink( $page ) : home_url( '/' . trim( $path, '/' ) . '/' );
 }
+}
 
+if ( ! function_exists( 'jindal_service_url' ) ) {
 function jindal_service_url( $slug ) {
 	return jindal_url( 'our-services/' . $slug );
 }
+}
 
 /** Primary navigation structure (used when no menu is assigned). */
+if ( ! function_exists( 'jindal_nav_items' ) ) {
 function jindal_nav_items() {
 	$services = array();
 	foreach ( jindal_services() as $slug => $s ) {
@@ -192,6 +246,7 @@ function jindal_nav_items() {
 		array( 'label' => 'Clients', 'url' => jindal_url( 'about-us/clients-testimonials' ), 'slug' => 'clients-testimonials' ),
 		array( 'label' => 'Contact', 'url' => jindal_url( 'contact' ), 'slug' => 'contact' ),
 	);
+}
 }
 
 /** Keep the old builder's raw shortcodes out of excerpts and generic pages if the plugin is off. */

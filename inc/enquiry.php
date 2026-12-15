@@ -36,8 +36,10 @@ add_action(
 );
 
 /** Where enquiries are emailed. Filterable. */
+if ( ! function_exists( 'jindal_enquiry_recipient' ) ) {
 function jindal_enquiry_recipient() {
 	return apply_filters( 'jindal_enquiry_recipient', jindal_contact( 'email' ) );
+}
 }
 
 /**
@@ -81,14 +83,17 @@ add_action(
 );
 
 /** Short text, trimmed to a sane length. */
+if ( ! function_exists( 'jindal_enquiry_clean' ) ) {
 function jindal_enquiry_clean( $key, $max = 200, $multiline = false ) {
 	$value = wp_unslash( $_POST[ $key ] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 	$value = is_scalar( $value ) ? (string) $value : '';
 	$value = $multiline ? sanitize_textarea_field( $value ) : sanitize_text_field( $value );
 	return function_exists( 'mb_substr' ) ? mb_substr( $value, 0, $max ) : substr( $value, 0, $max );
 }
+}
 
 /** The enquiry as a styled HTML email. */
+if ( ! function_exists( 'jindal_enquiry_html' ) ) {
 function jindal_enquiry_html( $f ) {
 	$row = function ( $label, $value_html ) {
 		return '<tr><td style="padding:10px 16px;width:150px;color:#6a6a6a;font-size:13px;vertical-align:top;border-bottom:1px solid #eee">' . esc_html( $label ) . '</td><td style="padding:10px 16px;font-size:15px;color:#0a0a0a;vertical-align:top;border-bottom:1px solid #eee">' . $value_html . '</td></tr>';
@@ -111,8 +116,10 @@ function jindal_enquiry_html( $f ) {
 		. '<p style="margin:20px 0 0">Received ' . esc_html( wp_date( 'j M Y, g:i a' ) ) . ' from <a href="' . esc_url( $f['page'] ) . '" style="color:#8a8a8a">' . esc_html( $f['page'] ) . '</a>. Also saved under Enquiries in the WordPress admin.</p></div>'
 		. '</div></body></html>';
 }
+}
 
 /** The same enquiry as plain text, for mail apps that do not show HTML. */
+if ( ! function_exists( 'jindal_enquiry_text' ) ) {
 function jindal_enquiry_text( $f ) {
 	return implode(
 		"\n",
@@ -132,8 +139,10 @@ function jindal_enquiry_text( $f ) {
 		)
 	);
 }
+}
 
 /** The form posts the page as a path ("/our-services/"); emails want the full address. */
+if ( ! function_exists( 'jindal_enquiry_absolute' ) ) {
 function jindal_enquiry_absolute( $url ) {
 	if ( 0 === strpos( $url, '/' ) && 0 !== strpos( $url, '//' ) ) {
 		$origin = preg_replace( '#^(https?://[^/]+).*#', '$1', home_url() );
@@ -141,12 +150,14 @@ function jindal_enquiry_absolute( $url ) {
 	}
 	return $url;
 }
+}
 
 /**
  * The visitor's address, for rate limiting only (never stored or emailed).
  * Behind Cloudflare or a proxy every request comes from the proxy, so use the
  * address it forwards; otherwise all visitors would share one limit.
  */
+if ( ! function_exists( 'jindal_enquiry_visitor_ip' ) ) {
 function jindal_enquiry_visitor_ip() {
 	foreach ( array( 'HTTP_CF_CONNECTING_IP', 'HTTP_X_FORWARDED_FOR', 'HTTP_X_REAL_IP', 'REMOTE_ADDR' ) as $header ) {
 		if ( ! empty( $_SERVER[ $header ] ) ) {
@@ -158,7 +169,9 @@ function jindal_enquiry_visitor_ip() {
 	}
 	return '';
 }
+}
 
+if ( ! function_exists( 'jindal_enquiry_handle' ) ) {
 function jindal_enquiry_handle() {
 	$back = wp_get_referer() ? wp_get_referer() : home_url( '/' );
 	$back = remove_query_arg( 'enquiry', $back );
@@ -227,6 +240,7 @@ function jindal_enquiry_handle() {
 
 	// The enquiry is saved in the admin either way, so the visitor is never told it was lost.
 	$done( ( $sent || $post_id ) ? 'sent' : 'error' );
+}
 }
 add_action( 'admin_post_nopriv_jindal_enquiry', 'jindal_enquiry_handle' );
 add_action( 'admin_post_jindal_enquiry', 'jindal_enquiry_handle' );

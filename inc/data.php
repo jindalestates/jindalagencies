@@ -9,6 +9,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Business contact details. */
+if ( ! function_exists( 'jindal_contact' ) ) {
 function jindal_contact( $key = null ) {
 	$c = array(
 		'phone'         => '+91 98210 12221',
@@ -24,8 +25,10 @@ function jindal_contact( $key = null ) {
 	);
 	return null === $key ? $c : ( $c[ $key ] ?? '' );
 }
+}
 
 /** Media used by the theme (attachment IDs from the media library). */
+if ( ! function_exists( 'jindal_media' ) ) {
 function jindal_media( $key ) {
 	$m = array(
 		'logo'      => 3461,
@@ -36,8 +39,10 @@ function jindal_media( $key ) {
 	);
 	return $m[ $key ] ?? 0;
 }
+}
 
 /** Services, keyed by page slug (children of /our-services/). */
+if ( ! function_exists( 'jindal_services' ) ) {
 function jindal_services() {
 	return array(
 		'personal-computing-solutions-computers-laptops' => array(
@@ -147,8 +152,10 @@ function jindal_services() {
 		),
 	);
 }
+}
 
 /** Reasons to choose Jindal Agencies. */
+if ( ! function_exists( 'jindal_reasons' ) ) {
 function jindal_reasons() {
 	return array(
 		array( 'award', 'Over 30 years of expertise', 'Decades of industry knowledge and a proven track record in end-user computing and IT solutions.' ),
@@ -161,8 +168,10 @@ function jindal_reasons() {
 		array( 'heart', 'Gold-standard service', 'Proactive monitoring, prompt resolution and personal attention — aiming for 100% satisfaction.' ),
 	);
 }
+}
 
 /** AMC commitments. */
+if ( ! function_exists( 'jindal_amc' ) ) {
 function jindal_amc() {
 	return array(
 		'commitments' => array(
@@ -180,8 +189,10 @@ function jindal_amc() {
 		),
 	);
 }
+}
 
 /** Client testimonials. */
+if ( ! function_exists( 'jindal_testimonials' ) ) {
 function jindal_testimonials() {
 	return array(
 		array( 'We have been associated with Jindal Agencies for 30 years and have upgraded our entire computer lab and smart classrooms with them. From consultation to installation, the team was professional, fast and incredibly knowledgeable. The interactive displays have transformed our teaching.', 'Fr. Flovi D’Souza', 'Principal, Don Bosco High School, Matunga, Mumbai' ),
@@ -191,8 +202,10 @@ function jindal_testimonials() {
 		array( 'I bought a refurbished workstation and it runs like new. The team helped me choose the right specs for my design work and optimised the system before delivery. Great value and great service!', 'Bespoke', 'Refurbished workstation customer' ),
 	);
 }
+}
 
 /** Client logos. */
+if ( ! function_exists( 'jindal_clients' ) ) {
 function jindal_clients() {
 	return array(
 		array( 3353, 'Don Bosco, Borivali' ),
@@ -204,8 +217,10 @@ function jindal_clients() {
 		array( 3429, 'Yadav Hospital, Nallasopara' ),
 	);
 }
+}
 
 /** Equipment we supply and support (tile grid). */
+if ( ! function_exists( 'jindal_equipment' ) ) {
 function jindal_equipment() {
 	return array(
 		array( 'laptop', 'Laptops' ),
@@ -231,8 +246,10 @@ function jindal_equipment() {
 		array( 'harddrive', 'RAM & SSD upgrades' ),
 	);
 }
+}
 
 /** Who we serve (tabbed section). */
+if ( ! function_exists( 'jindal_sectors' ) ) {
 function jindal_sectors() {
 	return array(
 		'schools'    => array(
@@ -258,8 +275,10 @@ function jindal_sectors() {
 		),
 	);
 }
+}
 
 /** Frequently asked questions (answers taken from the site's own content). */
+if ( ! function_exists( 'jindal_faqs' ) ) {
 function jindal_faqs() {
 	return array(
 		array( 'Which brands do you supply?', 'We are partners of Apple, Dell, HP, ASUS and Lenovo, and supply computers, laptops, workstations, notebooks and tablet PCs from them — along with displays, CCTV, networking and power equipment.' ),
@@ -271,8 +290,11 @@ function jindal_faqs() {
 		array( 'What if something breaks outside office hours?', 'Our office is open 10:00 AM – 6:00 PM, and our 24/7 helpline on +91 98210 12221 is there for urgent support.' ),
 	);
 }
+}
 
 /** Brands supplied. */
+if ( ! function_exists( 'jindal_brands' ) ) {
 function jindal_brands() {
 	return array( 'Apple', 'Dell', 'HP', 'Lenovo', 'ASUS' );
+}
 }

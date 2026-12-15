@@ -5,6 +5,12 @@
  * @package jindal
  */
 
+if ( ! function_exists( 'jindal_app_data' ) ) {
+	/* Core files failed to load (see the notice in wp-admin): show a plain page, never a fatal error. */
+	status_header( 503 );
+	echo '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' . esc_html( get_bloginfo( 'name' ) ) . '</title></head><body style="font-family:sans-serif;padding:3rem;max-width:40rem;margin:auto"><h1>' . esc_html( get_bloginfo( 'name' ) ) . '</h1><p>We are updating our website. Please call +91 98210 12221 or email hitesh@jindalagencies.co.in.</p></body></html>';
+	exit;
+}
 $data = jindal_app_data();
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
