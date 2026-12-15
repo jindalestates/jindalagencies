@@ -119,7 +119,7 @@ function jindal_services() {
 			'title'   => 'Networking Products & Services',
 			'tag'     => 'LAN, Wi-Fi & Security',
 			'icon'    => 'network',
-			'image'   => 3545,
+			'image'   => 'assets/img/networking-router.jpg',
 			'short'   => 'Routers, switches, firewalls, Wi-Fi and structured cabling — designed, configured and managed.',
 			'intro'   => 'A robust, secure digital backbone for your operations — from network design to ongoing management.',
 			'label'   => 'Our networking services include',

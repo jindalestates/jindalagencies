@@ -10,6 +10,20 @@ defined( 'ABSPATH' ) || exit;
 
 /** A media-library image as React props, or null if it is missing. */
 function jindal_image( $id, $size = 'large' ) {
+	/* A string is a file bundled in the theme, e.g. 'assets/img/x.jpg' (no media library entry needed). */
+	if ( is_string( $id ) && '' !== $id ) {
+		$file = get_template_directory() . '/' . ltrim( $id, '/' );
+		if ( ! is_file( $file ) ) {
+			return null;
+		}
+		$size_info = getimagesize( $file );
+		return array(
+			'src'    => get_template_directory_uri() . '/' . ltrim( $id, '/' ),
+			'width'  => $size_info ? (int) $size_info[0] : 0,
+			'height' => $size_info ? (int) $size_info[1] : 0,
+			'alt'    => '',
+		);
+	}
 	if ( ! $id || ! wp_attachment_is_image( $id ) ) {
 		return null;
 	}
