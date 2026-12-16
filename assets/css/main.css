@@ -41,8 +41,6 @@ strong { font-weight: 600; color: var(--fg); }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 ::selection { background: var(--fg); color: var(--bg); }
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.skip-link { position: absolute; left: 1rem; top: -100px; z-index: 1000; padding: .7rem 1rem; background: var(--fg); color: var(--bg); }
-.skip-link:focus { top: 1rem; }
 .icon { width: 1.1em; height: 1.1em; flex: none; }
 .break { word-break: break-word; }
 

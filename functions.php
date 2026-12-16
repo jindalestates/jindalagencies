@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'JINDAL_VERSION' ) ) {
-	define( 'JINDAL_VERSION', '1.2.30' );
+	define( 'JINDAL_VERSION', '1.2.31' );
 }
 
 /**
