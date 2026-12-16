@@ -1,4 +1,4 @@
-import { data, contact, quoteHref } from '../data';
+import { data, contact, quoteHref, urls } from '../data';
 import { cx, Icon, Arrow, Roll, Reveal, Fade } from '../ui';
 import { PageHero, Cta } from '../chrome';
 
@@ -15,7 +15,7 @@ const Head = ( { children } ) => <div className="section-head section-head--cent
 export default function Amc() {
 	return (
 		<Fragment>
-			<PageHero title="Annual Maintenance Contracts & Support" />
+			<PageHero title="Annual Maintenance Contracts & Support" image={ { src: urls.theme + '/assets/img/pages/amc-hero.jpg', width: 612, height: 408, alt: '' } } />
 			<section className="section">
 				<div className="container">
 					<div className="section-head">
@@ -26,6 +26,23 @@ export default function Amc() {
 						{ data.amc.commitments.map( ( [ icon, title, text ] ) => (
 							<div key={ title } className="card"><span className="card__icon"><Icon name={ icon } /></span><h3>{ title }</h3><p>{ text }</p></div>
 						) ) }
+					</div>
+				</div>
+			</section>
+			<section className="section section--tint">
+				<div className="container repair-split">
+					<Reveal className="repair-split__media window" wipe>
+						<img src={ urls.theme + '/assets/img/amc-repair.jpg' } width="357" height="187" alt="Technician repairing a desktop computer" loading="lazy" decoding="async" />
+					</Reveal>
+					<div className="repair-split__text">
+						<p className="label">Repairs &amp; upgrades</p>
+						<h2 className="section-title section-title--sm">Computer &amp; laptop repairs, on your AMC</h2>
+						<p>Our engineers diagnose and repair desktops and laptops on site or at our workshop: hardware faults, component replacement, upgrades and clean-up for slow machines.</p>
+						<ul className="check-list">
+							<li>Hardware diagnosis and component replacement</li>
+							<li>Genuine spare parts with warranty</li>
+							<li>Data-safe repairs and backups where needed</li>
+						</ul>
 					</div>
 				</div>
 			</section>

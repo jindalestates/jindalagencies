@@ -7,7 +7,19 @@ export default function Service() {
 	const s = services.find( ( item ) => item.slug === data.service );
 	return (
 		<Fragment>
-			<PageHero title={ s.title } crumbs={ [ [ 'Services', urls.services ] ] } />
+			<PageHero title={ s.title } subtitle={ s.tag } crumbs={ [ [ 'Services', urls.services ] ] } image={ s.image.header || s.image.large } />
+			{ s.brands && (
+				<section className="brand-band">
+					<div className="container">
+						<div className="brand-strip" aria-label="Brands we supply">
+							<p className="brand-strip__title">Brands we supply</p>
+							<ul className="brand-strip__list">
+								{ s.brands.map( ( b ) => <li key={ b.name } className="brand-strip__item"><img src={ b.src } alt={ b.name } loading="lazy" decoding="async" /></li> ) }
+							</ul>
+						</div>
+					</div>
+				</section>
+			) }
 			<section className="section">
 				<div className="container service-layout">
 					<div className="service-layout__main">

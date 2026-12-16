@@ -120,11 +120,23 @@ function jindal_app_data() {
 	foreach ( jindal_services() as $slug => $s ) {
 		$s['slug']  = $slug;
 		$s['url']   = jindal_service_url( $slug );
+		if ( ! empty( $s['brands'] ) ) {
+			$s['brands'] = array_map(
+				function ( $b ) {
+					return array( 'name' => $b[0], 'src' => get_template_directory_uri() . '/' . $b[1] );
+				},
+				$s['brands']
+			);
+		}
 		$s['image'] = array(
 			'thumb' => jindal_image( $s['image'], 'medium' ),
 			'card'  => jindal_image( $s['image'], 'medium_large' ),
 			'large' => jindal_image( $s['image'], 'large' ),
 		);
+		/* Optional header photo that differs from the card photo (a bundled theme file). */
+		if ( ! empty( $s['header'] ) ) {
+			$s['image']['header'] = jindal_image( $s['header'], 'large' );
+		}
 		$services[] = $s;
 	}
 	$sectors = array();

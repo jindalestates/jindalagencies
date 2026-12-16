@@ -444,7 +444,7 @@ a.contact-card:hover { opacity: .6; }
 .contact-card__icon { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; flex: none; }
 .contact-card__icon .icon { width: 1rem; height: 1rem; }
 .map { padding-block: 0 var(--section); }
-.map iframe { display: block; width: 100%; height: 460px; border: 0; filter: grayscale(1) contrast(1.05); }
+.map iframe { display: block; width: 100%; height: 460px; border: 0; filter: saturate(1.25) contrast(1.02); }
 @media (max-width: 900px) { .contact-layout { grid-template-columns: 1fr; } }
 
 /* ---------- Generic content ---------- */
@@ -790,3 +790,46 @@ html.has-smooth { scroll-behavior: auto; }
 .site-footer__policies { display: inline-flex; gap: 1.1rem; }
 .site-footer__policies a { color: var(--fg-3); text-decoration: underline; text-underline-offset: 3px; }
 .site-footer__policies a:hover { color: var(--fg); }
+
+/* Service page: brands we deal in */
+.brand-strip { margin: 0 0 2.5rem; }
+.brand-strip__title { margin: 0 0 .9rem; color: var(--fg-3); font-size: .9rem; }
+.brand-strip__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.brand-strip__item { display: flex; align-items: center; justify-content: center; height: 5.5rem; padding: .75rem; background: #fff; border-radius: 14px; overflow: hidden; }
+.brand-strip__item img { display: block; width: auto; height: auto; max-width: 100%; max-height: 3.25rem; object-fit: contain; }
+@media (max-width: 560px) {
+	.brand-strip__list { grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+	.brand-strip__item { height: 4.75rem; padding: .6rem; }
+	.brand-strip__item img { max-height: 2.6rem; }
+}
+
+/* Service page: brands band under the heading (visible on first screen) */
+.brand-band { padding-block: clamp(1.5rem, 3vw, 2.5rem); }
+.brand-band .brand-strip { margin: 0; }
+
+/* AMC page: repairs section */
+.repair-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.repair-split__media { margin: 0; overflow: hidden; border-radius: 14px; }
+.repair-split__media img { display: block; width: 100%; height: auto; object-fit: cover; }
+.repair-split__text p { max-width: 36rem; }
+@media (max-width: 760px) { .repair-split { grid-template-columns: 1fr; } }
+
+/* Page header with a photo (AMC page) */
+.page-hero--media .page-hero__inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); align-items: end; }
+.page-hero--media .page-hero__copy { min-width: 0; }
+.page-hero--media .page-hero__title { max-width: none; font-size: clamp(2.2rem, 4.2vw, 4.2rem); overflow-wrap: break-word; }
+.page-hero__media { margin: 0; overflow: hidden; border-radius: 14px; aspect-ratio: 4 / 3; }
+.page-hero__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) { .page-hero--media .page-hero__inner { grid-template-columns: 1fr; } .page-hero__media { aspect-ratio: 16 / 10; } }
+
+/* Service pages: short tag under the title */
+.page-hero__sub { margin: -.5rem 0 0; color: var(--fg-3); font-size: clamp(1rem, 1.4vw, 1.2rem); }
+
+/* About page: photo on each value card */
+.value__img { display: block; width: 100%; height: 9.5rem; object-fit: cover; border-radius: 10px; margin: 0 0 1.1rem; }
+@media (max-width: 760px) { .value__img { height: 8rem; } }
+/* About page: value card back shows the photo, faded behind the text */
+.value__face--back { position: relative; overflow: hidden; }
+.value__img--back { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 0; object-fit: cover; opacity: .32; }
+.value__face--back > .value__num, .value__face--back > .value__body { position: relative; z-index: 1; }
+

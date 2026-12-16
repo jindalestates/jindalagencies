@@ -140,11 +140,12 @@ export function Footer() {
 	);
 }
 
-export function PageHero( { title, crumbs = [] } ) {
+export function PageHero( { title, crumbs = [], image, subtitle } ) {
 	return (
-		<section className="page-hero">
+		<section className={ cx( 'page-hero', image && 'page-hero--media' ) }>
 			<div className="hero__bg" aria-hidden="true" />
-			<div className="container">
+			<div className="container page-hero__inner">
+				<div className="page-hero__copy">
 				<nav className="breadcrumb" aria-label="Breadcrumb">
 					<ol>
 						{ [ [ 'Home', urls.home ], ...crumbs ].map( ( [ label, url ] ) => <li key={ url }><a href={ url }>{ label }</a></li> ) }
@@ -152,6 +153,9 @@ export function PageHero( { title, crumbs = [] } ) {
 					</ol>
 				</nav>
 				<h1 className={ cx( 'page-hero__title', motion && 'ts ts--ready' ) }><Words text={ title } /></h1>
+				{ subtitle && <p className="page-hero__sub">{ subtitle }</p> }
+				</div>
+				{ image && <div className="page-hero__media"><Img image={ image } alt="" sizes="(max-width: 760px) 100vw, 50vw" eager /></div> }
 			</div>
 		</section>
 	);

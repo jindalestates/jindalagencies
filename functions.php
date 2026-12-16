@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'JINDAL_VERSION' ) ) {
-	define( 'JINDAL_VERSION', '1.1.2' );
+	define( 'JINDAL_VERSION', '1.2.19' );
 }
 
 /**
@@ -98,6 +98,35 @@ add_action(
  * (e.g. `input { width: 500px !important }`) breaks the new layout. Drop its
  * assets on those pages only; legacy pages keep them.
  */
+/**
+ * The redesigned pages render everything themselves. Old page-builder,
+ * cost-calculator, "Industrial" and Contact Form 7 scripts and styles are
+ * unused there and only slow the page down; legacy pages keep them.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( ! jindal_is_designed_page() ) {
+			return;
+		}
+		$unused = array( '/plugins/bold-page-builder/', '/plugins/bt_cost_calculator/', '/plugins/industrial/', '/plugins/contact-form-7/' );
+		foreach ( array( wp_scripts(), wp_styles() ) as $deps ) {
+			foreach ( (array) $deps->queue as $handle ) {
+				$src = $deps->registered[ $handle ]->src ?? '';
+				if ( ! is_string( $src ) ) {
+					continue;
+				}
+				foreach ( $unused as $path ) {
+					if ( str_contains( $src, $path ) ) {
+						$deps instanceof WP_Scripts ? wp_dequeue_script( $handle ) : wp_dequeue_style( $handle );
+					}
+				}
+			}
+		}
+	},
+	999
+);
+
 add_action(
 	'wp_print_styles',
 	function () {

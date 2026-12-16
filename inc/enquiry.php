@@ -228,19 +228,65 @@ function jindal_enquiry_handle() {
 	$from_name = function () {
 		return 'Jindal Agencies website';
 	};
+	$mail_error = '';
+	$catch      = function ( $error ) use ( &$mail_error ) {
+		$mail_error = $error->get_error_message();
+	};
 	add_action( 'phpmailer_init', $alt );
 	add_filter( 'wp_mail_from_name', $from_name );
+	add_action( 'wp_mail_failed', $catch );
 	$sent = wp_mail( jindal_enquiry_recipient(), $subject, jindal_enquiry_html( $f ), $headers );
 	remove_action( 'phpmailer_init', $alt );
 	remove_filter( 'wp_mail_from_name', $from_name );
+	remove_action( 'wp_mail_failed', $catch );
 
 	if ( $post_id && ! is_wp_error( $post_id ) ) {
 		update_post_meta( $post_id, '_jindal_mail_sent', $sent ? 'yes' : 'no' );
+		if ( ! $sent ) {
+			update_post_meta( $post_id, '_jindal_mail_error', $mail_error ? $mail_error : 'wp_mail() returned false.' );
+		}
 	}
 
 	// The enquiry is saved in the admin either way, so the visitor is never told it was lost.
 	$done( ( $sent || $post_id ) ? 'sent' : 'error' );
 }
 }
+/* Enquiries list: an "Email" column shows whether each enquiry was emailed, and why not. */
+add_filter(
+	'manage_jindal_enquiry_posts_columns',
+	function ( $columns ) {
+		$columns['jindal_mail'] = __( 'Email', 'jindal' );
+		return $columns;
+	}
+);
+add_action(
+	'manage_jindal_enquiry_posts_custom_column',
+	function ( $column, $post_id ) {
+		if ( 'jindal_mail' !== $column ) {
+			return;
+		}
+		$sent = get_post_meta( $post_id, '_jindal_mail_sent', true );
+		if ( 'yes' === $sent ) {
+			echo '<span style="color:#15803d">&#10003; Sent by the server</span>';
+		} elseif ( 'no' === $sent ) {
+			echo '<span style="color:#b91c1c">&#10007; Not sent</span><br><small>' . esc_html( (string) get_post_meta( $post_id, '_jindal_mail_error', true ) ) . '</small>';
+		} else {
+			echo '&mdash;';
+		}
+	},
+	10,
+	2
+);
+add_action(
+	'admin_notices',
+	function () {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || 'edit-jindal_enquiry' !== $screen->id ) {
+			return;
+		}
+		echo '<div class="notice notice-info"><p>"Sent by the server" means WordPress handed the email over for delivery. If it is not in the inbox, check spam and set up SMTP, DKIM and DMARC for the domain (see the theme README).</p></div>';
+	}
+);
+
 add_action( 'admin_post_nopriv_jindal_enquiry', 'jindal_enquiry_handle' );
 add_action( 'admin_post_jindal_enquiry', 'jindal_enquiry_handle' );

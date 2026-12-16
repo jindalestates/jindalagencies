@@ -18,7 +18,7 @@ function Stats() {
 export default function Why() {
 	return (
 		<Fragment>
-			<PageHero title="Why Choose Jindal Agencies" />
+			<PageHero title="Why Choose Jindal Agencies" image={ { src: urls.theme + '/assets/img/pages/why.jpg', width: 1600, height: 900, alt: '' } } />
 			<section className="section">
 				<div className="container">
 					<div className="card-grid card-grid--4">

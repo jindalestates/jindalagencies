@@ -30,7 +30,7 @@ export default function Clients() {
 
 	return (
 		<Fragment>
-			<PageHero title="Clients & Testimonials" crumbs={ [ [ 'About', urls.about ] ] } />
+			<PageHero title="Clients & Testimonials" crumbs={ [ [ 'About', urls.about ] ] } image={ data.media.hero } />
 			<section className="section">
 				<div className="container">
 					<Fade as="h2" className="section-title voices__title">What our clients say</Fade>

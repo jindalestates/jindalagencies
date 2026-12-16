@@ -1,4 +1,4 @@
-import { data, contact } from '../data';
+import { data, contact, urls } from '../data';
 import { Icon, Fade } from '../ui';
 import { PageHero } from '../chrome';
 import { EnquiryForm } from '../form';
@@ -17,7 +17,7 @@ export default function Contact() {
 	const lines = contact.address_lines;
 	return (
 		<Fragment>
-			<PageHero title="Contact us" />
+			<PageHero title="Contact us" image={ { src: urls.theme + '/assets/img/pages/contact.jpg', width: 623, height: 350, alt: '' } } />
 			<section className="section">
 				<div className="container contact-layout">
 					<div className="contact-cards">

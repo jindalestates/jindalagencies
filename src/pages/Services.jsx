@@ -1,11 +1,11 @@
-import { services, urls, pad } from '../data';
+import { services, urls, pad, data } from '../data';
 import { cx, Icon, Arrow, Roll, Reveal, Fade, ParallaxImg } from '../ui';
 import { PageHero, Cta } from '../chrome';
 
 export default function Services() {
 	return (
 		<Fragment>
-			<PageHero title="Our Services" />
+			<PageHero title="Our Services" image={ { src: urls.theme + '/assets/img/pages/services.jpg', width: 1600, height: 1067, alt: '' } } />
 			<section className="section">
 				<div className="container">
 					<div className="service-list">
