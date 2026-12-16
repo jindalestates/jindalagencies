@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'JINDAL_VERSION' ) ) {
-	define( 'JINDAL_VERSION', '1.1.1' );
+	define( 'JINDAL_VERSION', '1.1.2' );
 }
 
 /**
@@ -35,7 +35,10 @@ if ( ! function_exists( 'jindal_load' ) ) {
 	}
 }
 
-/* Core files render the site; the other two are optional extras. */
+/* Keeps the old theme's leftover plugin from crashing this one. */
+jindal_load( 'compat' );
+
+/* Core files render the site; the rest are optional extras. */
 $jindal_core_ok = jindal_load( 'data' ) && jindal_load( 'app' );
 jindal_load( 'enquiry' );
 jindal_load( 'security' );
