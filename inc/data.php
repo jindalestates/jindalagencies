@@ -60,6 +60,9 @@ function jindal_services() {
 				array( 'HP', 'assets/img/brands/hp.png' ),
 				array( 'ASUS', 'assets/img/brands/asus.png' ),
 				array( 'Lenovo', 'assets/img/brands/lenovo.png' ),
+				array( 'Acer', 'assets/img/brands/acer.png' ),
+				array( 'Microsoft Surface', 'assets/img/brands/surface.png' ),
+				array( 'LG', 'assets/img/brands/lg.png' ),
 			),
 			'items'   => array(
 				array( 'Sales & supply', 'An extensive product range tailored to every user profile and workload.' ),
@@ -150,12 +153,13 @@ function jindal_services() {
 		),
 		'refurbished-products' => array(
 			'title'   => 'Refurbished Products',
-			'tag'     => 'Certified refurbished',
+			'tag'     => 'Refurbished Laptops & Desktops',
 			'icon'    => 'recycle',
 			'image'   => 3472,
 			'header'  => 'assets/img/pages/refurbished-hero.jpg',
 			'short'   => 'Certified refurbished laptops, desktops, monitors and accessories with warranty options.',
 			'intro'   => 'Cost-effective IT hardware: certified refurbished laptops, desktops, monitors and accessories, quality-checked and ready to work.',
+			'lead'    => 'We supply certified refurbished laptops and desktops, quality-checked and ready to work, with warranty options to suit your budget.',
 			'label'   => 'Our refurbished services include',
 			'items'   => array(
 				array( 'Quality assurance', 'Rigorous quality checks on every product.' ),

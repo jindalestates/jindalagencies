@@ -30,6 +30,7 @@ export default function Service() {
 							</div>
 							<div className="window__body"><ParallaxImg image={ s.image.large } sizes="(min-width: 1000px) 760px, 100vw" eager /></div>
 						</Reveal>
+						{ s.lead && <p className="service-lead">{ s.lead }</p> }
 						<p className="label">{ s.label } <Icon name="chevron-right" /></p>
 						<Fade as="h2" className="section-title section-title--sm">What you get with Jindal Agencies</Fade>
 						<div className="offer-grid">

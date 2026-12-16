@@ -32,7 +32,7 @@ export default function Amc() {
 			<section className="section section--tint">
 				<div className="container repair-split">
 					<Reveal className="repair-split__media window" wipe>
-						<img src={ urls.theme + '/assets/img/amc-repair.jpg' } width="357" height="187" alt="Technician repairing a desktop computer" loading="lazy" decoding="async" />
+						<img src={ urls.theme + '/assets/img/amc-repair.jpg' } width="1024" height="576" alt="Technician repairing a desktop computer" loading="lazy" decoding="async" />
 					</Reveal>
 					<div className="repair-split__text">
 						<p className="label">Repairs &amp; upgrades</p>
