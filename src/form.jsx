@@ -10,9 +10,21 @@ const messages = {
 /* Posts to admin-post.php; inc/enquiry.php saves and emails the enquiry. */
 export function EnquiryForm( { selected = '', compact = false } ) {
 	const notice = messages[ data.form.status ];
+	/* A WhatsApp draft with the filled-in details opens in a new tab, ready to send; the form
+	   still posts to the server so the enquiry is also saved and emailed. */
+	const draft = ( form ) => {
+		const v = ( name ) => ( form.elements[ name ] ? String( form.elements[ name ].value || '' ).trim() : '' );
+		if ( v( 'company_website' ) ) { return; }
+		const lines = [ 'Hello Jindal Agencies, I would like a call back.', '' ];
+		[ [ 'name', 'Name' ], [ 'phone', 'Phone' ], [ 'email', 'Email' ], [ 'organisation', 'Organisation' ], [ 'service', 'Interested in' ], [ 'message', 'Requirement' ] ].forEach( ( [ key, label ] ) => {
+			if ( v( key ) ) { lines.push( label + ': ' + v( key ) ); }
+		} );
+		window.open( 'https://wa.me/' + contact.whatsapp + '?text=' + encodeURIComponent( lines.join( '\n' ) ), '_blank', 'noopener' );
+	};
 	/* One click, one enquiry: the button stays off while the page posts. */
 	/* Re-enabled after a few seconds in case the visitor comes back with the Back button. */
 	const lock = ( e ) => {
+		draft( e.currentTarget );
 		const btn = e.currentTarget.querySelector( '[type="submit"]' );
 		if ( btn ) {
 			btn.disabled = true;
@@ -44,7 +56,7 @@ export function EnquiryForm( { selected = '', compact = false } ) {
 				) }
 			</div>
 			<button className="btn btn--primary btn--block" type="submit"><Roll text="Request a call back" /> <Arrow /></button>
-			<p className="form__note">Prefer to talk? Call { contact.phone }. Your details are only used to respond to this enquiry — see our <a href={ urls.privacy }>Privacy Policy</a>.</p>
+			<p className="form__note">Prefer to talk? Call { contact.phone }. Sending also opens a WhatsApp message with your details, ready for you to send. Your details are only used to respond to this enquiry — see our <a href={ urls.privacy }>Privacy Policy</a>.</p>
 		</form>
 	);
 }
