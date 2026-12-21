@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 
 /** Bump when new default pages are added, so existing sites pick them up. */
 if ( ! defined( 'JINDAL_LEGAL_VERSION' ) ) {
-	define( 'JINDAL_LEGAL_VERSION', 3 );
+	define( 'JINDAL_LEGAL_VERSION', 4 );
 }
 
 /** Slug => [ title, content ]. Company details come from inc/data.php. */
@@ -54,7 +54,7 @@ function jindal_legal_pages() {
 <ul>
 <li><strong>Google Fonts</strong>, which supplies the typeface used on the site.</li>
 <li><strong>Google Maps</strong>, which shows our office location on the Contact page.</li>
-<li><strong>WhatsApp</strong> (Meta), when you use the WhatsApp button or submit the enquiry form. Submitting the form opens a WhatsApp message with the details you entered, which you can review and send yourself; WhatsApp then handles that message under its own privacy policy.</li>
+<li><strong>WhatsApp</strong> (Meta), when you use the WhatsApp button or submit the enquiry form. After you submit the form, a button opens a WhatsApp message with the details you entered, which you can review and send yourself; WhatsApp then handles that message under its own privacy policy.</li>
 </ul>
 <p>We may disclose information if required by law, court order or a government authority.</p>
 
@@ -134,10 +134,15 @@ function jindal_ensure_legal_pages() {
 	if ( (int) get_option( 'jindal_legal_version' ) >= JINDAL_LEGAL_VERSION ) {
 		return;
 	}
+	/* Version 4: reword the WhatsApp sentence in an already-published policy. Only that sentence changes. */
+	$policy_old = get_page_by_path( 'privacy-policy' );
+	if ( $policy_old && 'publish' === $policy_old->post_status && str_contains( $policy_old->post_content, 'Submitting the form opens a WhatsApp message with the details you entered, which you can review and send yourself;' ) ) {
+		wp_update_post( array( 'ID' => $policy_old->ID, 'post_content' => str_replace( 'Submitting the form opens a WhatsApp message with the details you entered, which you can review and send yourself;', 'After you submit the form, a button opens a WhatsApp message with the details you entered, which you can review and send yourself;', $policy_old->post_content ) ) );
+	}
 	/* Version 3: swap the old WhatsApp sentence in an already-published policy. Only that sentence changes. */
 	$policy = get_page_by_path( 'privacy-policy' );
 	if ( $policy && 'publish' === $policy->post_status && str_contains( $policy->post_content, '<li><strong>WhatsApp</strong> (Meta), only if you choose to chat with us through the WhatsApp button.</li>' ) ) {
-		wp_update_post( array( 'ID' => $policy->ID, 'post_content' => str_replace( '<li><strong>WhatsApp</strong> (Meta), only if you choose to chat with us through the WhatsApp button.</li>', '<li><strong>WhatsApp</strong> (Meta), when you use the WhatsApp button or submit the enquiry form. Submitting the form opens a WhatsApp message with the details you entered, which you can review and send yourself; WhatsApp then handles that message under its own privacy policy.</li>', $policy->post_content ) ) );
+		wp_update_post( array( 'ID' => $policy->ID, 'post_content' => str_replace( '<li><strong>WhatsApp</strong> (Meta), only if you choose to chat with us through the WhatsApp button.</li>', '<li><strong>WhatsApp</strong> (Meta), when you use the WhatsApp button or submit the enquiry form. After you submit the form, a button opens a WhatsApp message with the details you entered, which you can review and send yourself; WhatsApp then handles that message under its own privacy policy.</li>', $policy->post_content ) ) );
 	}
 	foreach ( jindal_legal_pages() as $slug => $page ) {
 		$existing = get_page_by_path( $slug );
